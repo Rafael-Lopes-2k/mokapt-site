@@ -59,8 +59,19 @@
     ctx.beginPath(); ctx.rect(0, 0, x, H); ctx.clip();
     if (video.readyState >= 2) ctx.drawImage(video, 0, 0, W, H);
     var n = motion ? motion.frames.length : 1;
-    var i = motion ? Math.min(n - 1, Math.floor(video.currentTime * motion.fps) % n) : 0;
-    var f = motion ? motion.frames[i] : null;
+    var ft = motion ? (video.currentTime * motion.fps) % n : 0;
+    var i = Math.min(n - 1, Math.floor(ft));
+    var f = null;
+    if (motion) {
+      // the skeleton is drawn between the 24 fps frames (smooth at any refresh rate);
+      // the clip loops seamlessly, so the last frame blends into the first
+      var a = motion.frames[i], b = motion.frames[(i + 1) % n], u = ft - i, rig = {};
+      Object.keys(a.rig).forEach(function (k) {
+        var p = a.rig[k], q = b.rig[k] || p;
+        rig[k] = [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u];
+      });
+      f = { rig: rig, mp: a.mp };
+    }
     if (f) {
       ctx.fillStyle = CYAN;
       f.mp.forEach(function (p) {
