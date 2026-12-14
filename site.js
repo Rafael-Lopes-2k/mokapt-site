@@ -19,6 +19,28 @@
   });
   setLang(lang);
 
+  // ---- header background once the page scrolls, sections fade in as they arrive
+  var top = document.getElementById("top");
+  function onScroll() { top.classList.toggle("scrolled", window.scrollY > 24); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  var items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target, siblings = el.parentNode.querySelectorAll(":scope > .reveal");
+        var k = Array.prototype.indexOf.call(siblings, el);
+        el.style.transitionDelay = Math.max(0, k) * 80 + "ms";
+        el.classList.add("in");
+        io.unobserve(el);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add("in"); });
+  }
+
   // ---- scrubber: real video on the left of the divider, the captured skeleton on the right
   var canvas = document.getElementById("stage");
   var video = document.getElementById("clip");
@@ -37,7 +59,7 @@
 
   function grid() {
     // a perspective floor like the studio's viewport
-    ctx.strokeStyle = "rgba(120,140,170,0.13)";
+    ctx.strokeStyle = "rgba(167,139,250,0.12)";
     ctx.lineWidth = 1;
     var horizon = H * 0.30, vx = W * 0.5;
     for (var i = -10; i <= 10; i++) {
@@ -84,7 +106,7 @@
     ctx.save();
     ctx.beginPath(); ctx.rect(x, 0, W - x, H); ctx.clip();
     var g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, "#0b0d12"); g.addColorStop(1, "#11141b");
+    g.addColorStop(0, "#0d0a18"); g.addColorStop(1, "#130f22");
     ctx.fillStyle = g; ctx.fillRect(x, 0, W - x, H);
     grid();
     if (f) {
@@ -111,8 +133,16 @@
     }
     ctx.restore();
     // the divider
-    ctx.fillStyle = "rgba(255,255,255,0.9)";
+    ctx.fillStyle = "rgba(255,255,255,0.92)";
     ctx.fillRect(x - 1, 0, 2, H);
+    // the handle
+    var hy = H * 0.5;
+    ctx.shadowColor = "rgba(0,0,0,0.5)"; ctx.shadowBlur = 16;
+    ctx.fillStyle = "#f2f0f7"; ctx.beginPath(); ctx.arc(x, hy, 19, 0, 7); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "#1a1528";
+    ctx.beginPath(); ctx.moveTo(x - 4, hy - 6); ctx.lineTo(x - 10, hy); ctx.lineTo(x - 4, hy + 6); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x + 4, hy - 6); ctx.lineTo(x + 10, hy); ctx.lineTo(x + 4, hy + 6); ctx.fill();
     if (counter) counter.textContent = "f " + String(i + 1).padStart(3, "0") + " / " + String(n).padStart(3, "0");
   }
 

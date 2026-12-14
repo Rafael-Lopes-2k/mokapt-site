@@ -6,6 +6,7 @@
 <title>MOKAPT — From video to motion</title>
 <meta name="author" content="Black River Game Studio">
 <meta name="description" content="MOKAPT, by Black River Game Studio, turns one video of one person into skeleton animation for Blender and game engines. Free, made for modest PCs.">
+<meta name="theme-color" content="#07060b">
 <meta property="og:title" content="MOKAPT — From video to motion">
 <meta property="og:description" content="One video, one person, one skeleton animation. Free, made for modest PCs.">
 <meta property="og:image" content="https://rafael-lopes-2k.github.io/mokapt-site/assets/studio-en.png">
@@ -14,140 +15,198 @@
 <link rel="icon" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
-<header class="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c084fc"/><stop offset=".5" stop-color="#818cf8"/><stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<header class="top" id="top">
   <a class="brand" href="#">
-    <img src="assets/icon.png" alt="" width="28" height="28">
+    <img src="assets/icon.png" alt="" width="30" height="30">
     <span>MOKAPT</span>
   </a>
-  <nav>
+  <nav aria-label="Sections">
     <a href="#how"><span data-en>How it works</span><span data-pt>Como funciona</span></a>
     <a href="#studio"><span data-en>Studio</span><span data-pt>Estúdio</span></a>
     <a href="#features"><span data-en>Features</span><span data-pt>Recursos</span></a>
-    <a href="#get"><span data-en>Get it</span><span data-pt>Baixar</span></a>
+    <a href="#editions"><span data-en>Editions</span><span data-pt>Edições</span></a>
+    <a href="#faq">FAQ</a>
   </nav>
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" data-set-lang="en">EN</button>
-    <button type="button" data-set-lang="pt">PT</button>
+  <div class="top-right">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en">EN</button>
+      <button type="button" data-set-lang="pt">PT</button>
+    </div>
+    <a class="pill small primary" href="#editions"><span data-en>Get MOKAPT</span><span data-pt>Quero o MOKAPT</span></a>
   </div>
 </header>
 
 <main>
 
+<!-- ============ HERO ============ -->
 <section class="hero">
+  <div class="hero-mark" aria-hidden="true">MOKAPT</div>
   <div class="hero-text">
-    <p class="eyebrow"><span data-en>Black River Game Studio presents</span><span data-pt>Black River Game Studio apresenta</span></p>
-    <h1>MOKAPT</h1>
-    <p class="tagline">FROM VIDEO TO MOTION.</p>
+    <p class="badge"><i></i><span data-en>In development · Black River Game Studio</span><span data-pt>Em desenvolvimento · Black River Game Studio</span></p>
+    <h1>
+      <span data-en>From video</span><span data-pt>Do vídeo</span>
+      <em><span data-en>to motion.</span><span data-pt>ao movimento.</span></em>
+    </h1>
     <p class="lead">
-      <span data-en>Film one person with your phone. Get skeleton animation for Blender and game engines. No suit, no markers, no studio.</span>
-      <span data-pt>Filme uma pessoa com o celular. Receba a animação do esqueleto para o Blender e para engines de jogos. Sem roupa especial, sem marcadores, sem estúdio.</span>
+      <span data-en>Film one person with your phone. MOKAPT turns it into skeleton animation for Blender and game engines. No suit, no markers, no studio.</span>
+      <span data-pt>Filme uma pessoa com o celular. O MOKAPT transforma o vídeo em animação de esqueleto para o Blender e para engines de jogos. Sem roupa especial, sem marcadores, sem estúdio.</span>
     </p>
     <div class="cta">
-      <a class="button primary" href="#get"><span data-en>Coming soon on Steam and itch.io</span><span data-pt>Em breve na Steam e na itch.io</span></a>
-      <a class="button" href="#how"><span data-en>How it works</span><span data-pt>Como funciona</span></a>
+      <a class="pill primary" href="#editions"><span data-en>Coming to Steam and itch.io</span><span data-pt>Em breve na Steam e na itch.io</span> <b aria-hidden="true">→</b></a>
+      <a class="pill" href="#how"><span data-en>See how it works</span><span data-pt>Veja como funciona</span></a>
     </div>
-    <ul class="specs">
-      <li><span data-en>One phone</span><span data-pt>Um celular</span></li>
-      <li><span data-en>Modest PCs</span><span data-pt>PC modesto</span></li>
-      <li>Blender · BVH</li>
-    </ul>
+    <p class="fine"><span data-en>Free edition for everyone · open source</span><span data-pt>Edição grátis para todos · código aberto</span></p>
   </div>
 
-  <div class="device" id="scrub">
-    <div class="device-bar">
-      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-      <span class="device-title">wild_arms_take_01.mp4</span>
+  <div class="viewer reveal">
+    <div class="viewer-frame" id="scrub">
+      <div class="viewer-bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="viewer-title">wild_arms_take_01.mp4</span>
+        <span class="live"><i></i>LIVE</span>
+      </div>
+      <div class="stage">
+        <canvas id="stage" width="640" height="800" aria-hidden="true"></canvas>
+        <video id="clip" src="assets/hero.mp4" poster="assets/hero-poster.jpg" muted loop playsinline autoplay preload="auto"></video>
+        <span class="tag left">VIDEO</span>
+        <span class="tag right">MOTION</span>
+        <span class="counter" id="counter">f 001</span>
+        <input class="divider" id="divider" type="range" min="0" max="100" value="50" aria-label="Video / motion divider">
+      </div>
     </div>
-    <div class="stage">
-      <canvas id="stage" width="640" height="800" aria-hidden="true"></canvas>
-      <video id="clip" src="assets/hero.mp4" poster="assets/hero-poster.jpg" muted loop playsinline autoplay preload="auto"></video>
-      <span class="tag left">VIDEO</span>
-      <span class="tag right">MOTION</span>
-      <span class="counter" id="counter">f 001</span>
-      <input class="divider" id="divider" type="range" min="0" max="100" value="50"
-             aria-label="Video / motion divider">
+    <div class="float f1">
+      <span class="k"><span data-en>Detected</span><span data-pt>Detectado</span></span>
+      <span class="v"><i class="c"></i>33 <span data-en>points</span><span data-pt>pontos</span></span>
     </div>
-    <p class="device-hint"><span data-en>Drag to compare the video and the captured motion</span><span data-pt>Arraste para comparar o vídeo e o movimento capturado</span></p>
+    <div class="float f2">
+      <span class="k"><span data-en>Fitted</span><span data-pt>Ajustado</span></span>
+      <span class="v"><i class="o"></i><span data-en>skeleton · 24 fps</span><span data-pt>esqueleto · 24 fps</span></span>
+    </div>
+    <p class="viewer-hint"><span data-en>Drag across the clip to compare the video and the captured motion</span><span data-pt>Arraste sobre o clipe para comparar o vídeo e o movimento capturado</span></p>
   </div>
 </section>
 
-<section id="how" class="band">
-  <header class="section-head">
-    <span class="frame">f 01</span>
-    <h2><span data-en>How it works</span><span data-pt>Como funciona</span></h2>
+<!-- ============ STATS ============ -->
+<section class="stats-wrap">
+  <div class="stats reveal">
+    <div><b>1</b><span data-en>phone camera</span><span data-pt>câmera de celular</span></div>
+    <div><b>0</b><span data-en>markers or suits</span><span data-pt>marcadores ou roupas</span></div>
+    <div><b>166</b><span data-en>test clips with exact ground truth</span><span data-pt>clipes de teste com gabarito exato</span></div>
+    <div><b>3</b><span data-en>languages, Blender's own terms</span><span data-pt>idiomas, com os termos do Blender</span></div>
+  </div>
+</section>
+
+<!-- ============ 01 HOW ============ -->
+<section id="how">
+  <header class="head reveal">
+    <div>
+      <p class="kicker"><span class="num">01</span><i><span data-en>How it works</span><span data-pt>Como funciona</span></i></p>
+      <h2><span data-en>Three steps.<br>No studio.</span><span data-pt>Três passos.<br>Nenhum estúdio.</span></h2>
+    </div>
+    <p class="aside"><span data-en>Everything happens on your own PC. Your videos never leave it.</span><span data-pt>Tudo acontece no seu próprio PC. Seus vídeos nunca saem dele.</span></p>
   </header>
-  <div class="timeline" aria-hidden="true"><span></span><span></span><span></span></div>
   <ol class="steps">
-    <li>
-      <h3><span data-en>Import a video</span><span data-pt>Importe um vídeo</span></h3>
-      <p><span data-en>Any clip of one person, whole body in frame. A phone on a shelf is enough.</span>
-         <span data-pt>Qualquer clipe de uma pessoa com o corpo inteiro no quadro. Um celular apoiado numa prateleira já basta.</span></p>
+    <li class="card reveal">
+      <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="5" width="20" height="38" rx="4"/><circle cx="24" cy="37" r="1.6"/><path d="M20 18l8 5-8 5z"/></svg>
+      <span class="step">STEP 01</span>
+      <h3><span data-en>Film</span><span data-pt>Filme</span></h3>
+      <p><span data-en>One person, whole body in frame. A phone on a shelf is enough.</span>
+         <span data-pt>Uma pessoa, com o corpo inteiro no quadro. Um celular apoiado numa prateleira já basta.</span></p>
     </li>
-    <li>
-      <h3><span data-en>Capture Motion</span><span data-pt>Capture o movimento</span></h3>
-      <p><span data-en>MOKAPT finds the body in every frame, fits a fixed skeleton to it and smooths the motion: feet planted, no jitter.</span>
-         <span data-pt>O MOKAPT encontra o corpo em cada quadro, ajusta um esqueleto fixo a ele e suaviza o movimento: pés firmes no chão, sem tremedeira.</span></p>
+    <li class="card reveal">
+      <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="9" r="4"/><path d="M24 13v14M24 17l-9 7M24 17l9-5M24 27l-6 14M24 27l7 13"/><circle cx="15" cy="24" r="1.6"/><circle cx="33" cy="12" r="1.6"/><circle cx="18" cy="41" r="1.6"/><circle cx="31" cy="40" r="1.6"/></svg>
+      <span class="step">STEP 02</span>
+      <h3><span data-en>Capture</span><span data-pt>Capture</span></h3>
+      <p><span data-en>MOKAPT finds the body in every frame, fits a fixed skeleton and cleans the motion: feet planted, no jitter.</span>
+         <span data-pt>O MOKAPT encontra o corpo em cada quadro, ajusta um esqueleto fixo e limpa o movimento: pés firmes, sem tremedeira.</span></p>
     </li>
-    <li>
-      <h3><span data-en>Review and export</span><span data-pt>Revise e exporte</span></h3>
-      <p><span data-en>Check the fit over the video, touch up what the camera could not see, and export to Blender or BVH.</span>
-         <span data-pt>Confira o ajuste por cima do vídeo, retoque o que a câmera não viu e exporte para o Blender ou em BVH.</span></p>
+    <li class="card reveal">
+      <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30v8a3 3 0 003 3h26a3 3 0 003-3v-8"/><path d="M24 7v23M15 21l9 9 9-9"/></svg>
+      <span class="step">STEP 03</span>
+      <h3><span data-en>Export</span><span data-pt>Exporte</span></h3>
+      <p><span data-en>Review the fit over the video, touch up what the camera missed, and export to Blender or BVH.</span>
+         <span data-pt>Confira o ajuste sobre o vídeo, retoque o que a câmera não viu e exporte para o Blender ou em BVH.</span></p>
     </li>
   </ol>
 </section>
 
-<section id="studio">
-  <header class="section-head">
-    <span class="frame">f 02</span>
-    <h2><span data-en>The studio</span><span data-pt>O estúdio</span></h2>
+<!-- ============ 02 STUDIO ============ -->
+<section id="studio" class="tinted">
+  <header class="head reveal">
+    <div>
+      <p class="kicker"><span class="num">02</span><i><span data-en>The studio</span><span data-pt>O estúdio</span></i></p>
+      <h2><span data-en>See every frame.<br>Fix only what matters.</span><span data-pt>Veja cada quadro.<br>Corrija só o que importa.</span></h2>
+    </div>
+    <p class="aside"><span data-en>Detected points in cyan, the fitted skeleton in orange, the 3D result beside them and a quality strip on the timeline.</span><span data-pt>Pontos detectados em ciano, o esqueleto ajustado em laranja, o resultado 3D ao lado e uma faixa de qualidade na linha do tempo.</span></p>
   </header>
-  <figure class="shot">
+  <figure class="shot reveal">
+    <div class="shot-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>MOKAPT</span></div>
     <img data-en src="assets/studio-en.png" alt="MOKAPT studio: the video with the detected points on the left, the fitted 3D skeleton in the middle, capture settings on the right" width="1600" height="900" loading="lazy">
     <img data-pt src="assets/studio-pt.png" alt="Estúdio do MOKAPT: o vídeo com os pontos detectados à esquerda, o esqueleto 3D ajustado no meio e a captura à direita" width="1600" height="900" loading="lazy">
-    <figcaption>
-      <span data-en>The detected points (cyan) and the fitted skeleton (orange) over the video, the 3D result, and the quality strip on the timeline. Blender's own words: Object Mode, Pose Mode, Limit Rotation.</span>
-      <span data-pt>Os pontos detectados (ciano) e o esqueleto ajustado (laranja) sobre o vídeo, o resultado em 3D e a faixa de qualidade na linha do tempo. Com os termos do próprio Blender: Modo de Objeto, Modo de Pose, Limitar Rotação.</span>
-    </figcaption>
   </figure>
+  <ul class="callouts reveal">
+    <li><b>Object Mode · Pose Mode</b><span data-en>Blender's own words, in every menu.</span><span data-pt>Os termos do próprio Blender, em todos os menus.</span></li>
+    <li><b>Limit Rotation · Track To</b><span data-en>Limits and anchors, applied on export.</span><span data-pt>Limites e âncoras, aplicados na exportação.</span></li>
+    <li><b>Loop · Symmetrize</b><span data-en>Actions ready for a game's animation set.</span><span data-pt>Ações prontas para o conjunto de animações do jogo.</span></li>
+  </ul>
 </section>
 
-<section id="features" class="band">
-  <header class="section-head">
-    <span class="frame">f 03</span>
-    <h2><span data-en>What you get</span><span data-pt>O que você ganha</span></h2>
+<!-- ============ 03 FEATURES ============ -->
+<section id="features">
+  <header class="head reveal">
+    <div>
+      <p class="kicker"><span class="num">03</span><i><span data-en>Features</span><span data-pt>Recursos</span></i></p>
+      <h2><span data-en>Made for one camera<br>and a modest PC.</span><span data-pt>Feito para uma câmera<br>e um PC modesto.</span></h2>
+    </div>
+    <p class="aside"><span data-en>Depth, feet and timing are recovered from the motion itself, with light models that run on the CPU.</span><span data-pt>Profundidade, pés e ritmo são recuperados do próprio movimento, com modelos leves que rodam no processador.</span></p>
   </header>
-  <div class="grid">
-    <article>
+  <div class="features">
+    <article class="card reveal">
+      <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="26" height="20" rx="3"/><path d="M32 21l10-6v18l-10-6"/></svg>
       <h3><span data-en>One camera is enough</span><span data-pt>Uma câmera basta</span></h3>
-      <p><span data-en>Built for a single video from a single phone. Depth, feet and timing are recovered from the motion itself.</span>
-         <span data-pt>Feito para um único vídeo de um único celular. Profundidade, pés e ritmo são recuperados do próprio movimento.</span></p>
+      <p><span data-en>Built for a single video from a single phone. No second angle, no depth sensor.</span>
+         <span data-pt>Feito para um único vídeo de um único celular. Sem segundo ângulo, sem sensor de profundidade.</span></p>
     </article>
-    <article>
+    <article class="card reveal">
+      <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="12" width="24" height="24" rx="3"/><rect x="19" y="19" width="10" height="10" rx="1"/><path d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6"/></svg>
       <h3><span data-en>Runs on modest PCs</span><span data-pt>Roda em PC modesto</span></h3>
-      <p><span data-en>Light models on the CPU. A more precise mode uses any DirectX 12 graphics card when you have one.</span>
-         <span data-pt>Modelos leves no processador. Um modo mais preciso usa qualquer placa de vídeo DirectX 12, se você tiver.</span></p>
+      <p><span data-en>Light models on the CPU. A more precise mode uses any DirectX 12 graphics card.</span>
+         <span data-pt>Modelos leves no processador. Um modo mais preciso usa qualquer placa de vídeo DirectX 12.</span></p>
     </article>
-    <article>
-      <h3><span data-en>Blender and game engines</span><span data-pt>Blender e engines de jogos</span></h3>
-      <p><span data-en>A Blender importer keys your character directly, and humanoid BVH export works with game engines and other 3D tools.</span>
-         <span data-pt>Um importador para o Blender anima o seu personagem direto, e a exportação em BVH humanoide funciona com engines de jogos e outros programas 3D.</span></p>
+    <article class="card reveal">
+      <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40h36"/><path d="M14 40l4-9h12l4 9"/><path d="M18 31l-2-14 8-6 8 6-2 14"/></svg>
+      <h3><span data-en>Feet that stay planted</span><span data-pt>Pés que ficam no chão</span></h3>
+      <p><span data-en>Foot contacts are found and held, so characters do not skate across the floor.</span>
+         <span data-pt>Os contatos dos pés são encontrados e mantidos, para o personagem não deslizar pelo chão.</span></p>
     </article>
-    <article>
+    <article class="card reveal">
+      <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14h20M34 14h6M8 24h8M22 24h18M8 34h24M38 34h2"/><circle cx="31" cy="14" r="3"/><circle cx="19" cy="24" r="3"/><circle cx="35" cy="34" r="3"/></svg>
       <h3><span data-en>Touch-ups, not repairs</span><span data-pt>Retoques, não consertos</span></h3>
-      <p><span data-en>Swap left and right, move or ignore a point, mark foot contacts, add pose keys, loops and Blender-style limits.</span>
-         <span data-pt>Troque esquerda e direita, mova ou ignore um ponto, marque o contato dos pés, adicione poses-chave, loops e limites no estilo do Blender.</span></p>
+      <p><span data-en>Swap left and right, move or ignore a point, mark foot contacts, add pose keys and loops.</span>
+         <span data-pt>Troque esquerda e direita, mova ou ignore um ponto, marque o contato dos pés, adicione poses-chave e loops.</span></p>
     </article>
-    <article>
+    <article class="card reveal">
+      <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40h36M10 40V28M19 40V18M28 40V24M37 40V10"/></svg>
       <h3><span data-en>Measured, not guessed</span><span data-pt>Medido, não adivinhado</span></h3>
       <p><span data-en>Every change to the capture is tested against 166 rendered clips with exact ground truth, and kept only if the numbers improve.</span>
          <span data-pt>Toda mudança na captura é testada contra 166 clipes renderizados com gabarito exato, e só fica se os números melhorarem.</span></p>
     </article>
-    <article>
+    <article class="card reveal">
+      <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7 11 7 17s-2 12-7 17c-5-5-7-11-7-17s2-12 7-17z"/></svg>
       <h3><span data-en>Your language</span><span data-pt>Seu idioma</span></h3>
       <p><span data-en>English, Português (Brasil) and Español, with Blender's own terms in each language.</span>
          <span data-pt>English, Português (Brasil) e Español, com os termos do próprio Blender em cada idioma.</span></p>
@@ -155,62 +214,155 @@
   </div>
 </section>
 
+<!-- ============ 04 EXPORT ============ -->
+<section id="export" class="tinted">
+  <div class="split">
+    <header class="reveal">
+      <p class="kicker"><span class="num">04</span><i><span data-en>Export</span><span data-pt>Exportação</span></i></p>
+      <h2><span data-en>Straight into<br>your pipeline.</span><span data-pt>Direto para o<br>seu fluxo.</span></h2>
+      <p class="aside"><span data-en>A Blender importer keys your character directly. Humanoid BVH works with game engines and other 3D tools.</span><span data-pt>Um importador para o Blender anima o seu personagem direto. O BVH humanoide funciona com engines de jogos e outros programas 3D.</span></p>
+    </header>
+    <ul class="exports reveal">
+      <li><span class="fmt">.blend</span><div><b>Blender</b><span data-en>Importer that keys your rig, action by action</span><span data-pt>Importador que anima o seu rig, ação por ação</span></div></li>
+      <li><span class="fmt">.bvh</span><div><b>BVH humanoid</b><span data-en>Y-up skeleton for game engines and 3D tools</span><span data-pt>Esqueleto Y-up para engines de jogos e programas 3D</span></div></li>
+      <li><span class="fmt">.json</span><div><b>animation.json</b><span data-en>Plain angles per frame, documented format</span><span data-pt>Ângulos por quadro, em formato documentado</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 05 FILMING ============ -->
 <section id="tips">
-  <header class="section-head">
-    <span class="frame">f 04</span>
-    <h2><span data-en>Filming tips</span><span data-pt>Dicas de filmagem</span></h2>
+  <header class="head reveal">
+    <div>
+      <p class="kicker"><span class="num">05</span><i><span data-en>Filming tips</span><span data-pt>Dicas de filmagem</span></i></p>
+      <h2><span data-en>A good take<br>in five rules.</span><span data-pt>Uma boa gravação<br>em cinco regras.</span></h2>
+    </div>
   </header>
-  <ul class="tips">
+  <ol class="tips reveal">
     <li><span data-en>One person, whole body in frame</span><span data-pt>Uma pessoa, corpo inteiro no quadro</span></li>
     <li><span data-en>Camera still, on a shelf or tripod</span><span data-pt>Câmera parada, numa prateleira ou tripé</span></li>
     <li><span data-en>Good light</span><span data-pt>Boa iluminação</span></li>
     <li><span data-en>Clothes that contrast with the background</span><span data-pt>Roupa que contraste com o fundo</span></li>
     <li><span data-en>3 to 10 seconds per move</span><span data-pt>3 a 10 segundos por movimento</span></li>
-  </ul>
+  </ol>
 </section>
 
-<section id="get" class="band">
-  <header class="section-head">
-    <span class="frame">f 05</span>
-    <h2><span data-en>Get MOKAPT</span><span data-pt>Baixe o MOKAPT</span></h2>
+<!-- ============ 06 EDITIONS ============ -->
+<section id="editions" class="tinted">
+  <header class="head center reveal">
+    <div>
+      <p class="kicker"><span class="num">06</span><i><span data-en>Editions</span><span data-pt>Edições</span></i></p>
+      <h2><span data-en>Free for everyone.<br>PRO keeps it that way.</span><span data-pt>Grátis para todos.<br>O PRO mantém assim.</span></h2>
+    </div>
   </header>
   <div class="editions">
-    <article class="edition">
-      <h3>MOKAPT</h3>
+    <article class="edition reveal">
+      <p class="ed-name">MOKAPT</p>
       <p class="price"><span data-en>Free</span><span data-pt>Grátis</span></p>
-      <p><span data-en>Made for people with few resources: the capture, the touch-up tools and the exports, free for everyone. The code will be open source.</span>
-         <span data-pt>Feito para quem tem poucos recursos: a captura, os retoques e as exportações, de graça para todos. O código será aberto.</span></p>
+      <p class="ed-sub"><span data-en>Open source, forever</span><span data-pt>Código aberto, para sempre</span></p>
+      <ul class="checks">
+        <li><span data-en>Full capture from one video</span><span data-pt>Captura completa a partir de um vídeo</span></li>
+        <li><span data-en>Every touch-up tool</span><span data-pt>Todas as ferramentas de retoque</span></li>
+        <li><span data-en>Blender and BVH export</span><span data-pt>Exportação para Blender e BVH</span></li>
+      </ul>
+      <span class="pill block"><span data-en>Source code at launch</span><span data-pt>Código no lançamento</span></span>
     </article>
-    <article class="edition pro">
-      <h3>MOKAPT PRO</h3>
+    <article class="edition pro reveal">
+      <span class="ribbon"><span data-en>Supports development</span><span data-pt>Apoia o desenvolvimento</span></span>
+      <p class="ed-name">MOKAPT PRO</p>
       <p class="price">Steam · itch.io</p>
-      <p><span data-en>A ready-to-install edition that funds development. Buying it keeps MOKAPT free for everyone else.</span>
-         <span data-pt>Uma edição pronta para instalar que financia o desenvolvimento. Comprar mantém o MOKAPT grátis para todo mundo.</span></p>
+      <p class="ed-sub"><span data-en>Price to be announced</span><span data-pt>Preço a anunciar</span></p>
+      <ul class="checks">
+        <li><span data-en>Everything in the free edition</span><span data-pt>Tudo da edição grátis</span></li>
+        <li><span data-en>Ready-to-install Windows build</span><span data-pt>Instalador pronto para Windows</span></li>
+        <li><span data-en>Automatic updates from the store</span><span data-pt>Atualizações automáticas pela loja</span></li>
+      </ul>
+      <span class="pill primary block"><span data-en>Coming soon</span><span data-pt>Em breve</span></span>
     </article>
   </div>
-  <p class="soon"><span data-en>The first release from Black River Game Studio. Release date to be announced.</span><span data-pt>O primeiro lançamento da Black River Game Studio. Data de lançamento a anunciar.</span></p>
+  <p class="soon reveal"><span data-en>The first release from Black River Game Studio. Release date to be announced.</span><span data-pt>O primeiro lançamento da Black River Game Studio. Data de lançamento a anunciar.</span></p>
 </section>
 
-<section id="credits" class="small">
-  <h2><span data-en>Credits</span><span data-pt>Créditos</span></h2>
-  <p><span data-en>MOKAPT's depth model is trained on motion from these datasets, retargeted to its skeleton and resampled to 24 fps. The clip at the top is our own render of a 100STYLE motion ("WildArms") with a MakeHuman person.</span>
-     <span data-pt>O modelo de profundidade do MOKAPT foi treinado com movimentos destes conjuntos de dados, adaptados ao seu esqueleto e reamostrados a 24 fps. O clipe do topo é um render nosso de um movimento do 100STYLE ("WildArms") com uma pessoa do MakeHuman.</span></p>
-  <ul class="credits">
-    <li><a href="https://accad.osu.edu/research/motion-lab/mocap-system-and-data">Open Motion Project by ACCAD / The Ohio State University</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
-    <li><a href="https://www.ianxmason.com/100style/">The 100STYLE Dataset — Ian Mason</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
-    <li><a href="https://mocap.web.th-koeln.de/">Cologne Motion Capture Database by TH Köln</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
-  </ul>
-  <p><span data-en>Pose detection by Google MediaPipe (Apache 2.0). 3D view by three.js (MIT). Test people rendered with MakeHuman assets (CC0) in Blender.</span>
-     <span data-pt>Detecção de pose pelo Google MediaPipe (Apache 2.0). Visão 3D pelo three.js (MIT). Pessoas de teste renderizadas com assets do MakeHuman (CC0) no Blender.</span></p>
+<!-- ============ 07 FAQ ============ -->
+<section id="faq">
+  <header class="head reveal">
+    <div>
+      <p class="kicker"><span class="num">07</span><i>FAQ</i></p>
+      <h2><span data-en>Questions,<br>answered.</span><span data-pt>Perguntas,<br>respondidas.</span></h2>
+    </div>
+  </header>
+  <div class="faq reveal">
+    <details>
+      <summary><span data-en>Is MOKAPT really free?</span><span data-pt>O MOKAPT é grátis mesmo?</span></summary>
+      <p><span data-en>Yes. The free edition does the whole job: capture, touch-ups and export. PRO is the same app as a ready-to-install store build, and buying it funds the work.</span>
+         <span data-pt>Sim. A edição grátis faz o trabalho inteiro: captura, retoques e exportação. O PRO é o mesmo programa como instalador pronto da loja, e comprar financia o trabalho.</span></p>
+    </details>
+    <details>
+      <summary><span data-en>What do I need?</span><span data-pt>Do que eu preciso?</span></summary>
+      <p><span data-en>A phone that films video and a Windows PC. No graphics card is required; a DirectX 12 card enables the more precise mode.</span>
+         <span data-pt>Um celular que grave vídeo e um PC com Windows. Não precisa de placa de vídeo; uma placa DirectX 12 libera o modo mais preciso.</span></p>
+    </details>
+    <details>
+      <summary><span data-en>Does it work with game engines?</span><span data-pt>Funciona com engines de jogos?</span></summary>
+      <p><span data-en>MOKAPT exports humanoid BVH, which game engines and most 3D tools import. Blender gets its own importer.</span>
+         <span data-pt>O MOKAPT exporta BVH humanoide, que engines de jogos e a maioria dos programas 3D importam. O Blender tem um importador próprio.</span></p>
+    </details>
+    <details>
+      <summary><span data-en>Can it capture two people, hands or faces?</span><span data-pt>Captura duas pessoas, mãos ou rosto?</span></summary>
+      <p><span data-en>Today it captures the body of one person. Hands and face are planned once the body capture is solid.</span>
+         <span data-pt>Hoje ele captura o corpo de uma pessoa. Mãos e rosto estão nos planos, depois que a captura do corpo estiver sólida.</span></p>
+    </details>
+    <details>
+      <summary><span data-en>Do my videos go to a server?</span><span data-pt>Meus vídeos vão para algum servidor?</span></summary>
+      <p><span data-en>No. Everything runs on your PC, offline.</span>
+         <span data-pt>Não. Tudo roda no seu PC, sem internet.</span></p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final">
+  <div class="final-card reveal">
+    <img src="assets/icon.png" alt="" width="72" height="72">
+    <h2><span data-en>From video to motion.</span><span data-pt>Do vídeo ao movimento.</span></h2>
+    <p><span data-en>Coming to Steam and itch.io.</span><span data-pt>Em breve na Steam e na itch.io.</span></p>
+    <a class="pill primary" href="#top"><span data-en>Back to the demo</span><span data-pt>Voltar para a demonstração</span> <b aria-hidden="true">↑</b></a>
+  </div>
 </section>
 
 </main>
 
-<footer>
-  <img src="assets/icon.png" alt="" width="20" height="20">
-  <span>MOKAPT · FROM VIDEO TO MOTION.</span>
-  <span class="sep">·</span>
-  <span>© 2026 Black River Game Studio</span>
+<footer class="foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="#"><img src="assets/icon.png" alt="" width="26" height="26"><span>MOKAPT</span></a>
+      <p>FROM VIDEO TO MOTION.</p>
+      <p class="muted"><span data-en>A Black River Game Studio release.</span><span data-pt>Um lançamento da Black River Game Studio.</span></p>
+    </div>
+    <div>
+      <h4><span data-en>Product</span><span data-pt>Produto</span></h4>
+      <a href="#how"><span data-en>How it works</span><span data-pt>Como funciona</span></a>
+      <a href="#studio"><span data-en>Studio</span><span data-pt>Estúdio</span></a>
+      <a href="#features"><span data-en>Features</span><span data-pt>Recursos</span></a>
+      <a href="#editions"><span data-en>Editions</span><span data-pt>Edições</span></a>
+    </div>
+    <div class="foot-credits">
+      <h4><span data-en>Credits</span><span data-pt>Créditos</span></h4>
+      <p><span data-en>The depth model is trained on motion from these datasets, retargeted to MOKAPT's skeleton. The clip at the top is our own render of a 100STYLE motion ("WildArms") with a MakeHuman person.</span>
+         <span data-pt>O modelo de profundidade foi treinado com movimentos destes conjuntos, adaptados ao esqueleto do MOKAPT. O clipe do topo é um render nosso de um movimento do 100STYLE ("WildArms") com uma pessoa do MakeHuman.</span></p>
+      <ul>
+        <li><a href="https://accad.osu.edu/research/motion-lab/mocap-system-and-data">Open Motion Project by ACCAD / The Ohio State University</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
+        <li><a href="https://www.ianxmason.com/100style/">The 100STYLE Dataset — Ian Mason</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+        <li><a href="https://mocap.web.th-koeln.de/">Cologne Motion Capture Database by TH Köln</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+      </ul>
+      <p><span data-en>Pose detection by Google MediaPipe (Apache 2.0). 3D view by three.js (MIT). Test people rendered with MakeHuman assets (CC0) in Blender.</span>
+         <span data-pt>Detecção de pose pelo Google MediaPipe (Apache 2.0). Visão 3D pelo three.js (MIT). Pessoas de teste renderizadas com assets do MakeHuman (CC0) no Blender.</span></p>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Black River Game Studio</span>
+    <span>MOKAPT · FROM VIDEO TO MOTION.</span>
+  </div>
 </footer>
 
 <script src="site.js"></script>
