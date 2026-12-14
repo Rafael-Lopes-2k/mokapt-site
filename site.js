@@ -19,26 +19,168 @@
   });
   setLang(lang);
 
-  // ---- header background once the page scrolls, sections fade in as they arrive
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia("(pointer: fine)").matches;
+
+  // ---- scroll: header glass, reading progress, hero fades and drifts away, studio shot settles
   var top = document.getElementById("top");
-  function onScroll() { top.classList.toggle("scrolled", window.scrollY > 24); }
+  var bar = document.getElementById("progress");
+  var heroText = document.querySelector(".hero-text");
+  var viewer = document.getElementById("viewer");
+  var shot = document.querySelector(".shot");
+  function onScroll() {
+    var y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    top.classList.toggle("scrolled", y > 24);
+    bar.style.transform = "scaleX(" + (max > 0 ? y / max : 0) + ")";
+    if (!reduce) {
+      var k = Math.min(1, y / (innerHeight * 0.85));
+      heroText.style.opacity = String(1 - k);
+      heroText.style.transform = "translateY(" + (y * 0.28) + "px)";
+      viewer.style.translate = "0 " + (y * 0.12) + "px";
+      if (shot) {
+        var r = shot.getBoundingClientRect();
+        var t = Math.max(0, Math.min(1, (r.top - innerHeight * 0.25) / (innerHeight * 0.75)));
+        shot.style.setProperty("--tilt", t.toFixed(3));
+      }
+    }
+  }
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
   onScroll();
+
+  // ---- sections fade in as they arrive and out as they leave
   var items = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
+  if ("IntersectionObserver" in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var el = e.target, siblings = el.parentNode.querySelectorAll(":scope > .reveal");
-        var k = Array.prototype.indexOf.call(siblings, el);
-        el.style.transitionDelay = Math.max(0, k) * 80 + "ms";
-        el.classList.add("in");
-        io.unobserve(el);
+        var el = e.target;
+        if (e.isIntersecting) {
+          var siblings = el.parentNode.querySelectorAll(":scope > .reveal");
+          el.style.transitionDelay = Math.max(0, Array.prototype.indexOf.call(siblings, el)) * 90 + "ms";
+          el.classList.add("in");
+        } else if (e.boundingClientRect.top > 0 || e.boundingClientRect.bottom < 0) {
+          el.style.transitionDelay = "0ms";
+          el.classList.remove("in");
+        }
       });
-    }, { rootMargin: "0px 0px -8% 0px" });
+    }, { rootMargin: "-6% 0px -6% 0px" });
     items.forEach(function (el) { io.observe(el); });
   } else {
     items.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  // ---- numbers count up when they come into view
+  var counters = document.querySelectorAll("[data-count]");
+  var cio = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target, to = +el.getAttribute("data-count"), t0 = performance.now(), dur = 1400;
+      cio.unobserve(el);
+      if (reduce || to === 0) return;
+      (function step(t) {
+        var u = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - u, 4);
+        el.textContent = Math.round(to * ease);
+        if (u < 1) requestAnimationFrame(step);
+      })(t0);
+    });
+  }, { threshold: 0.6 }) : null;
+  if (cio) counters.forEach(function (el) { cio.observe(el); });
+
+  // ---- cards: a light that follows the cursor
+  document.querySelectorAll(".card, .exports li, .edition").forEach(function (el) {
+    el.addEventListener("pointermove", function (ev) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", ev.clientX - r.left + "px");
+      el.style.setProperty("--my", ev.clientY - r.top + "px");
+    });
+  });
+
+  // ---- the hero viewer leans toward the cursor
+  var frame = document.querySelector(".viewer-frame");
+  if (fine && !reduce && frame) {
+    viewer.addEventListener("pointermove", function (ev) {
+      var r = viewer.getBoundingClientRect();
+      var px = (ev.clientX - r.left) / r.width - 0.5, py = (ev.clientY - r.top) / r.height - 0.5;
+      frame.style.transform = "rotateY(" + (px * 8).toFixed(2) + "deg) rotateX(" + (-py * 6).toFixed(2) + "deg)";
+    });
+    viewer.addEventListener("pointerleave", function () { frame.style.transform = ""; });
+  }
+
+  // ---- gallery carousel: clips play while visible, skeleton drawn over the video
+  var track = document.getElementById("track");
+  if (track) {
+    var clips = Array.prototype.slice.call(track.querySelectorAll(".clip"));
+    var dots = document.getElementById("dots");
+    clips.forEach(function (c, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.setAttribute("aria-label", "Clip " + (i + 1));
+      b.addEventListener("click", function () { go(i); hold(); });
+      dots.appendChild(b);
+      var v = c.querySelector("video"), cv = c.querySelector("canvas"), cx = cv.getContext("2d");
+      c._v = v; c._cx = cx; c._cv = cv; c._hover = 0; c._mix = 0;
+      c._img = new Image(); c._img.src = v.getAttribute("poster");
+      fetch("assets/clips/" + c.getAttribute("data-clip") + ".json").then(function (r) { return r.json(); }).then(function (m) { c._m = m; });
+      c.addEventListener("pointerenter", function () { c._hover = 1; });
+      c.addEventListener("pointerleave", function () { c._hover = 0; });
+    });
+    var current = 0;
+    function width() { return clips[0].getBoundingClientRect().width + 22; }
+    function go(i) { current = (i + clips.length) % clips.length; track.scrollTo({ left: current * width(), behavior: "smooth" }); }
+    function mark() {
+      current = Math.round(track.scrollLeft / width());
+      Array.prototype.forEach.call(dots.children, function (d, i) { d.setAttribute("aria-current", i === current ? "true" : "false"); });
+    }
+    track.addEventListener("scroll", function () { requestAnimationFrame(mark); }, { passive: true });
+    mark();
+    document.getElementById("prev").addEventListener("click", function () { go(current - 1); hold(); });
+    document.getElementById("next").addEventListener("click", function () { go(current + 1); hold(); });
+    var paused = false, resumeAt = 0, inView = false;
+    function hold() { resumeAt = performance.now() + 7000; }
+    track.addEventListener("pointerenter", function () { paused = true; });
+    track.addEventListener("pointerleave", function () { paused = false; hold(); });
+    track.addEventListener("touchstart", hold, { passive: true });
+    setInterval(function () {
+      if (reduce || paused || !inView || performance.now() < resumeAt) return;
+      var last = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      go(last ? 0 : current + 1);
+    }, 3200);
+
+    var vis = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var c = e.target;
+        c._on = e.isIntersecting;
+        if (e.isIntersecting) {
+          if (!c._v.src) c._v.src = c._v.getAttribute("data-src");
+          c._v.play().catch(function () {});
+        } else c._v.pause();
+      });
+    }, { threshold: 0.25 });
+    clips.forEach(function (c) { vis.observe(c); });
+    new IntersectionObserver(function (e) { inView = e[0].isIntersecting; }, { threshold: 0.3 }).observe(track);
+
+    (function drawClips() {
+      clips.forEach(function (c) {
+        if (!c._on) return;
+        var cx = c._cx, W = c._cv.width, H = c._cv.height, v = c._v, m = c._m;
+        c._mix += (c._hover - c._mix) * 0.12;
+        cx.fillStyle = "#0d0a18"; cx.fillRect(0, 0, W, H);
+        var src = v.readyState >= 2 ? v : (c._img.complete && c._img.naturalWidth ? c._img : null);
+        if (src) { cx.globalAlpha = 1 - 0.82 * c._mix; cx.drawImage(src, 0, 0, W, H); cx.globalAlpha = 1; }
+        if (!m || v.readyState < 2) return;
+        var n = m.frames.length, ft = Math.min(n - 1, shownTime(v) * m.fps), i = Math.floor(ft), u = ft - i;
+        var a = m.frames[i], b = m.frames[Math.min(n - 1, i + 1)];
+        function P(k) { var p = a[k], q = b[k] || p; return [(p[0] + (q[0] - p[0]) * u) * W, (p[1] + (q[1] - p[1]) * u) * H]; }
+        cx.lineCap = "round"; cx.strokeStyle = "#ff8a3d"; cx.lineWidth = 6 + 3 * c._mix;
+        cx.shadowColor = "rgba(255,138,61,0.55)"; cx.shadowBlur = 8 + 10 * c._mix;
+        m.bones.forEach(function (bn) {
+          if (!a[bn[0]] || !a[bn[1]]) return;
+          var p = P(bn[0]), q = P(bn[1]); cx.beginPath(); cx.moveTo(p[0], p[1]); cx.lineTo(q[0], q[1]); cx.stroke();
+        });
+        cx.shadowBlur = 0; cx.fillStyle = "#f4efe9";
+        Object.keys(a).forEach(function (k) { var p = P(k); cx.beginPath(); cx.arc(p[0], p[1], 3.5, 0, 7); cx.fill(); });
+      });
+      requestAnimationFrame(drawClips);
+    })();
   }
 
   // ---- scrubber: real video on the left of the divider, the captured skeleton on the right
@@ -52,7 +194,17 @@
   var motion = null;
   var split = 0.5;
   var touched = false;
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // the media time of the frame on screen (currentTime can run ahead of the decoded frame)
+  function shownTime(v) {
+    if (!v._rvfc && v.requestVideoFrameCallback) {
+      v._rvfc = true;
+      var cb = function (now, meta) { v._shown = meta.mediaTime; v._at = performance.now(); v.requestVideoFrameCallback(cb); };
+      v.requestVideoFrameCallback(cb);
+    }
+    if (v._shown == null) return v.currentTime;
+    // glide toward the next frame so the skeleton moves smoothly between 24 fps frames
+    return v.paused ? v._shown : v._shown + Math.min((performance.now() - v._at) / 1000, 1 / 24);
+  }
   var ORANGE = "#ff8a3d", CYAN = "#3fd0e0";
 
   fetch("assets/hero-motion.json").then(function (r) { return r.json(); }).then(function (m) { motion = m; });
@@ -81,7 +233,7 @@
     ctx.beginPath(); ctx.rect(0, 0, x, H); ctx.clip();
     if (video.readyState >= 2) ctx.drawImage(video, 0, 0, W, H);
     var n = motion ? motion.frames.length : 1;
-    var ft = motion ? (video.currentTime * motion.fps) % n : 0;
+    var ft = motion ? (shownTime(video) * motion.fps) % n : 0;
     var i = Math.min(n - 1, Math.floor(ft));
     var f = null;
     if (motion) {

@@ -20,6 +20,7 @@
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -36,6 +37,7 @@
   </a>
   <nav aria-label="Sections">
     <a href="#how"><span data-en>How it works</span><span data-pt>Como funciona</span></a>
+    <a href="#gallery"><span data-en>Gallery</span><span data-pt>Galeria</span></a>
     <a href="#studio"><span data-en>Studio</span><span data-pt>Estúdio</span></a>
     <a href="#features"><span data-en>Features</span><span data-pt>Recursos</span></a>
     <a href="#editions"><span data-en>Editions</span><span data-pt>Edições</span></a>
@@ -56,23 +58,23 @@
 <section class="hero">
   <div class="hero-mark" aria-hidden="true">MOKAPT</div>
   <div class="hero-text">
-    <p class="badge"><i></i><span data-en>In development · Black River Game Studio</span><span data-pt>Em desenvolvimento · Black River Game Studio</span></p>
+    <p class="badge intro" style="--d:0"><i></i><span data-en>In development · Black River Game Studio</span><span data-pt>Em desenvolvimento · Black River Game Studio</span></p>
     <h1>
-      <span data-en>From video</span><span data-pt>Do vídeo</span>
-      <em><span data-en>to motion.</span><span data-pt>ao movimento.</span></em>
+      <span class="line"><span class="intro" style="--d:1"><span data-en>From video</span><span data-pt>Do vídeo</span></span></span>
+      <em class="line"><span class="intro" style="--d:2"><span data-en>to motion.</span><span data-pt>ao movimento.</span></span></em>
     </h1>
-    <p class="lead">
+    <p class="lead intro" style="--d:3">
       <span data-en>Film one person with your phone. MOKAPT turns it into skeleton animation for Blender and game engines. No suit, no markers, no studio.</span>
       <span data-pt>Filme uma pessoa com o celular. O MOKAPT transforma o vídeo em animação de esqueleto para o Blender e para engines de jogos. Sem roupa especial, sem marcadores, sem estúdio.</span>
     </p>
-    <div class="cta">
+    <div class="cta intro" style="--d:4">
       <a class="pill primary" href="#editions"><span data-en>Coming to Steam and itch.io</span><span data-pt>Em breve na Steam e na itch.io</span> <b aria-hidden="true">→</b></a>
       <a class="pill" href="#how"><span data-en>See how it works</span><span data-pt>Veja como funciona</span></a>
     </div>
-    <p class="fine"><span data-en>Free edition for everyone · open source</span><span data-pt>Edição grátis para todos · código aberto</span></p>
+    <p class="fine intro" style="--d:5"><span data-en>Free edition for everyone · open source</span><span data-pt>Edição grátis para todos · código aberto</span></p>
   </div>
 
-  <div class="viewer reveal">
+  <div class="viewer intro" style="--d:3" id="viewer">
     <div class="viewer-frame" id="scrub">
       <div class="viewer-bar">
         <span class="dot"></span><span class="dot"></span><span class="dot"></span>
@@ -103,12 +105,14 @@
 <!-- ============ STATS ============ -->
 <section class="stats-wrap">
   <div class="stats reveal">
-    <div><b>1</b><span data-en>phone camera</span><span data-pt>câmera de celular</span></div>
-    <div><b>0</b><span data-en>markers or suits</span><span data-pt>marcadores ou roupas</span></div>
-    <div><b>166</b><span data-en>test clips with exact ground truth</span><span data-pt>clipes de teste com gabarito exato</span></div>
-    <div><b>3</b><span data-en>languages, Blender's own terms</span><span data-pt>idiomas, com os termos do Blender</span></div>
+    <div><b data-count="1">1</b><span data-en>phone camera</span><span data-pt>câmera de celular</span></div>
+    <div><b data-count="0">0</b><span data-en>markers or suits</span><span data-pt>marcadores ou roupas</span></div>
+    <div><b data-count="166">166</b><span data-en>test clips with exact ground truth</span><span data-pt>clipes de teste com gabarito exato</span></div>
+    <div><b data-count="3">3</b><span data-en>languages, Blender's own terms</span><span data-pt>idiomas, com os termos do Blender</span></div>
   </div>
 </section>
+
+<div class="marquee" aria-hidden="true"><ul><li><span data-en>Blender</span><span data-pt>Blender</span></li><li><span data-en>BVH</span><span data-pt>BVH</span></li><li><span data-en>24 fps</span><span data-pt>24 fps</span></li><li><span data-en>One phone</span><span data-pt>Um celular</span></li><li><span data-en>No markers</span><span data-pt>Sem marcadores</span></li><li><span data-en>Modest PCs</span><span data-pt>PC modesto</span></li><li><span data-en>Open source</span><span data-pt>Código aberto</span></li><li><span data-en>Foot contacts</span><span data-pt>Contato dos pés</span></li><li><span data-en>Pose keys</span><span data-pt>Poses-chave</span></li><li><span data-en>Loops</span><span data-pt>Loops</span></li><li><span data-en>Blender</span><span data-pt>Blender</span></li><li><span data-en>BVH</span><span data-pt>BVH</span></li><li><span data-en>24 fps</span><span data-pt>24 fps</span></li><li><span data-en>One phone</span><span data-pt>Um celular</span></li><li><span data-en>No markers</span><span data-pt>Sem marcadores</span></li><li><span data-en>Modest PCs</span><span data-pt>PC modesto</span></li><li><span data-en>Open source</span><span data-pt>Código aberto</span></li><li><span data-en>Foot contacts</span><span data-pt>Contato dos pés</span></li><li><span data-en>Pose keys</span><span data-pt>Poses-chave</span></li><li><span data-en>Loops</span><span data-pt>Loops</span></li></ul></div>
 
 <!-- ============ 01 HOW ============ -->
 <section id="how">
@@ -144,11 +148,62 @@
   </ol>
 </section>
 
-<!-- ============ 02 STUDIO ============ -->
+<!-- ============ 02 GALLERY ============ -->
+<section id="gallery">
+  <header class="head reveal">
+    <div>
+      <p class="kicker"><span class="num">02</span><i><span data-en>Gallery</span><span data-pt>Galeria</span></i></p>
+      <h2><span data-en>Captured<br>with MOKAPT.</span><span data-pt>Capturado<br>com o MOKAPT.</span></h2>
+    </div>
+    <p class="aside"><span data-en>Real captures of rendered people, with the fitted skeleton over the video. The number is the mean joint error against the exact ground truth.</span><span data-pt>Capturas reais de pessoas renderizadas, com o esqueleto ajustado sobre o vídeo. O número é o erro médio das juntas contra o gabarito exato.</span></p>
+  </header>
+  <div class="carousel reveal">
+    <ul class="track" id="track">
+      <li class="clip" data-clip="punch">
+        <div class="clip-stage"><canvas width="480" height="600"></canvas><video muted loop playsinline preload="none" poster="assets/clips/punch.jpg" data-src="assets/clips/punch.mp4"></video>
+          <span class="clip-err"><span data-en>5.4</span><span data-pt>5,4</span> cm</span></div>
+        <div class="clip-meta"><b><span data-en>Punch</span><span data-pt>Soco</span></b><span>100STYLE</span></div>
+      </li>
+      <li class="clip" data-clip="throw">
+        <div class="clip-stage"><canvas width="480" height="600"></canvas><video muted loop playsinline preload="none" poster="assets/clips/throw.jpg" data-src="assets/clips/throw.mp4"></video>
+          <span class="clip-err"><span data-en>7.4</span><span data-pt>7,4</span> cm</span></div>
+        <div class="clip-meta"><b><span data-en>Ball throw</span><span data-pt>Arremesso</span></b><span>Cologne · TH Köln</span></div>
+      </li>
+      <li class="clip" data-clip="fight">
+        <div class="clip-stage"><canvas width="480" height="600"></canvas><video muted loop playsinline preload="none" poster="assets/clips/fight.jpg" data-src="assets/clips/fight.mp4"></video>
+          <span class="clip-err"><span data-en>8.0</span><span data-pt>8,0</span> cm</span></div>
+        <div class="clip-meta"><b><span data-en>Fight</span><span data-pt>Luta</span></b><span>Último Round</span></div>
+      </li>
+      <li class="clip" data-clip="jab">
+        <div class="clip-stage"><canvas width="480" height="600"></canvas><video muted loop playsinline preload="none" poster="assets/clips/jab.jpg" data-src="assets/clips/jab.mp4"></video>
+          <span class="clip-err"><span data-en>8.6</span><span data-pt>8,6</span> cm</span></div>
+        <div class="clip-meta"><b><span data-en>Left jab</span><span data-pt>Jab de esquerda</span></b><span>ACCAD</span></div>
+      </li>
+      <li class="clip" data-clip="graceful">
+        <div class="clip-stage"><canvas width="480" height="600"></canvas><video muted loop playsinline preload="none" poster="assets/clips/graceful.jpg" data-src="assets/clips/graceful.mp4"></video>
+          <span class="clip-err"><span data-en>10.1</span><span data-pt>10,1</span> cm</span></div>
+        <div class="clip-meta"><b><span data-en>Graceful arms</span><span data-pt>Braços graciosos</span></b><span>100STYLE</span></div>
+      </li>
+      <li class="clip" data-clip="boxing">
+        <div class="clip-stage"><canvas width="480" height="600"></canvas><video muted loop playsinline preload="none" poster="assets/clips/boxing.jpg" data-src="assets/clips/boxing.mp4"></video>
+          <span class="clip-err"><span data-en>10.3</span><span data-pt>10,3</span> cm</span></div>
+        <div class="clip-meta"><b><span data-en>Boxing</span><span data-pt>Boxe</span></b><span>Cologne · TH Köln</span></div>
+      </li>
+    </ul>
+    <div class="car-ctrl">
+      <button type="button" class="car-btn" id="prev" aria-label="Previous">←</button>
+      <div class="dots" id="dots"></div>
+      <button type="button" class="car-btn" id="next" aria-label="Next">→</button>
+      <span class="car-hint"><span data-en>Hover a clip to see the skeleton alone</span><span data-pt>Passe o mouse num clipe para ver só o esqueleto</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 STUDIO ============ -->
 <section id="studio" class="tinted">
   <header class="head reveal">
     <div>
-      <p class="kicker"><span class="num">02</span><i><span data-en>The studio</span><span data-pt>O estúdio</span></i></p>
+      <p class="kicker"><span class="num">03</span><i><span data-en>The studio</span><span data-pt>O estúdio</span></i></p>
       <h2><span data-en>See every frame.<br>Fix only what matters.</span><span data-pt>Veja cada quadro.<br>Corrija só o que importa.</span></h2>
     </div>
     <p class="aside"><span data-en>Detected points in cyan, the fitted skeleton in orange, the 3D result beside them and a quality strip on the timeline.</span><span data-pt>Pontos detectados em ciano, o esqueleto ajustado em laranja, o resultado 3D ao lado e uma faixa de qualidade na linha do tempo.</span></p>
@@ -169,7 +224,7 @@
 <section id="features">
   <header class="head reveal">
     <div>
-      <p class="kicker"><span class="num">03</span><i><span data-en>Features</span><span data-pt>Recursos</span></i></p>
+      <p class="kicker"><span class="num">04</span><i><span data-en>Features</span><span data-pt>Recursos</span></i></p>
       <h2><span data-en>Made for one camera<br>and a modest PC.</span><span data-pt>Feito para uma câmera<br>e um PC modesto.</span></h2>
     </div>
     <p class="aside"><span data-en>Depth, feet and timing are recovered from the motion itself, with light models that run on the CPU.</span><span data-pt>Profundidade, pés e ritmo são recuperados do próprio movimento, com modelos leves que rodam no processador.</span></p>
@@ -218,7 +273,7 @@
 <section id="export" class="tinted">
   <div class="split">
     <header class="reveal">
-      <p class="kicker"><span class="num">04</span><i><span data-en>Export</span><span data-pt>Exportação</span></i></p>
+      <p class="kicker"><span class="num">05</span><i><span data-en>Export</span><span data-pt>Exportação</span></i></p>
       <h2><span data-en>Straight into<br>your pipeline.</span><span data-pt>Direto para o<br>seu fluxo.</span></h2>
       <p class="aside"><span data-en>A Blender importer keys your character directly. Humanoid BVH works with game engines and other 3D tools.</span><span data-pt>Um importador para o Blender anima o seu personagem direto. O BVH humanoide funciona com engines de jogos e outros programas 3D.</span></p>
     </header>
@@ -234,7 +289,7 @@
 <section id="tips">
   <header class="head reveal">
     <div>
-      <p class="kicker"><span class="num">05</span><i><span data-en>Filming tips</span><span data-pt>Dicas de filmagem</span></i></p>
+      <p class="kicker"><span class="num">06</span><i><span data-en>Filming tips</span><span data-pt>Dicas de filmagem</span></i></p>
       <h2><span data-en>A good take<br>in five rules.</span><span data-pt>Uma boa gravação<br>em cinco regras.</span></h2>
     </div>
   </header>
@@ -251,7 +306,7 @@
 <section id="editions" class="tinted">
   <header class="head center reveal">
     <div>
-      <p class="kicker"><span class="num">06</span><i><span data-en>Editions</span><span data-pt>Edições</span></i></p>
+      <p class="kicker"><span class="num">07</span><i><span data-en>Editions</span><span data-pt>Edições</span></i></p>
       <h2><span data-en>Free for everyone.<br>PRO keeps it that way.</span><span data-pt>Grátis para todos.<br>O PRO mantém assim.</span></h2>
     </div>
   </header>
@@ -287,7 +342,7 @@
 <section id="faq">
   <header class="head reveal">
     <div>
-      <p class="kicker"><span class="num">07</span><i>FAQ</i></p>
+      <p class="kicker"><span class="num">08</span><i>FAQ</i></p>
       <h2><span data-en>Questions,<br>answered.</span><span data-pt>Perguntas,<br>respondidas.</span></h2>
     </div>
   </header>
@@ -348,8 +403,8 @@
     </div>
     <div class="foot-credits">
       <h4><span data-en>Credits</span><span data-pt>Créditos</span></h4>
-      <p><span data-en>The depth model is trained on motion from these datasets, retargeted to MOKAPT's skeleton. The clip at the top is our own render of a 100STYLE motion ("WildArms") with a MakeHuman person.</span>
-         <span data-pt>O modelo de profundidade foi treinado com movimentos destes conjuntos, adaptados ao esqueleto do MOKAPT. O clipe do topo é um render nosso de um movimento do 100STYLE ("WildArms") com uma pessoa do MakeHuman.</span></p>
+      <p><span data-en>The depth model is trained on motion from these datasets, retargeted to MOKAPT's skeleton. The clips on this page are our own renders of these motions (and of our own Último Round choreography) with MakeHuman people.</span>
+         <span data-pt>O modelo de profundidade foi treinado com movimentos destes conjuntos, adaptados ao esqueleto do MOKAPT. Os clipes desta página são renders nossos destes movimentos (e da nossa coreografia de Último Round) com pessoas do MakeHuman.</span></p>
       <ul>
         <li><a href="https://accad.osu.edu/research/motion-lab/mocap-system-and-data">Open Motion Project by ACCAD / The Ohio State University</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
         <li><a href="https://www.ianxmason.com/100style/">The 100STYLE Dataset — Ian Mason</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
