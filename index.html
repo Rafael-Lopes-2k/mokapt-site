@@ -105,10 +105,33 @@
 <!-- ============ STATS ============ -->
 <section class="stats-wrap">
   <div class="stats reveal">
-    <div><b data-count="1">1</b><span data-en>phone camera</span><span data-pt>câmera de celular</span></div>
-    <div><b data-count="0">0</b><span data-en>markers or suits</span><span data-pt>marcadores ou roupas</span></div>
-    <div><b data-count="166">166</b><span data-en>test clips with exact ground truth</span><span data-pt>clipes de teste com gabarito exato</span></div>
-    <div><b data-count="3">3</b><span data-en>languages, Blender's own terms</span><span data-pt>idiomas, com os termos do Blender</span></div>
+    <div class="stat">
+      <div class="anim a-phone" aria-hidden="true">
+        <svg viewBox="0 0 80 120"><rect class="body" x="16" y="4" width="48" height="96" rx="9"/><rect class="screen" x="21" y="14" width="38" height="76" rx="3"/>
+          <g class="fig"><circle cx="40" cy="32" r="4"/><path d="M40 36v20M40 56l-6 16M40 56l6 16"/><path class="arm l" d="M40 41l-9 7"/><path class="arm r" d="M40 41l9 7"/></g>
+          <circle class="rec" cx="53" cy="20" r="2.6"/></svg>
+      </div>
+      <b data-count="1">1</b><span data-en>camera</span><span data-pt>câmera</span>
+    </div>
+    <div class="stat">
+      <div class="anim a-markers" aria-hidden="true">
+        <svg viewBox="0 0 80 120"><g class="fig"><circle cx="40" cy="22" r="7"/><path d="M40 29v34M40 37l-16 14M40 37l16 14M40 63l-11 30M40 63l11 30"/></g>
+          <g class="dots"><circle cx="40" cy="22" r="3"/><circle cx="24" cy="51" r="3"/><circle cx="56" cy="51" r="3"/><circle cx="40" cy="46" r="3"/><circle cx="29" cy="93" r="3"/><circle cx="51" cy="93" r="3"/></g>
+          <path class="strike" d="M12 108L68 12"/></svg>
+      </div>
+      <b data-count="0">0</b><span data-en>markers</span><span data-pt>marcadores</span>
+    </div>
+    <div class="stat">
+      <div class="anim a-grid" aria-hidden="true"><div class="cells" id="cells"></div></div>
+      <b data-count="166">166</b><span data-en>clips tested</span><span data-pt>clipes testados</span>
+    </div>
+    <div class="stat">
+      <div class="anim a-lang" aria-hidden="true">
+        <div class="chips"><i>EN</i><i>PT</i><i>ES</i></div>
+        <div class="words"><span>Pose Mode</span><span>Modo de Pose</span><span>Modo Pose</span><span>Pose Mode</span></div>
+      </div>
+      <b data-count="3">3</b><span data-en>languages</span><span data-pt>idiomas</span>
+    </div>
   </div>
 </section>
 
@@ -123,29 +146,19 @@
     </div>
     <p class="aside"><span data-en>Everything happens on your own PC. Your videos never leave it.</span><span data-pt>Tudo acontece no seu próprio PC. Seus vídeos nunca saem dele.</span></p>
   </header>
-  <ol class="steps">
-    <li class="card reveal">
-      <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="5" width="20" height="38" rx="4"/><circle cx="24" cy="37" r="1.6"/><path d="M20 18l8 5-8 5z"/></svg>
-      <span class="step">STEP 01</span>
-      <h3><span data-en>Film</span><span data-pt>Filme</span></h3>
-      <p><span data-en>One person, whole body in frame. A phone on a shelf is enough.</span>
-         <span data-pt>Uma pessoa, com o corpo inteiro no quadro. Um celular apoiado numa prateleira já basta.</span></p>
-    </li>
-    <li class="card reveal">
-      <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="9" r="4"/><path d="M24 13v14M24 17l-9 7M24 17l9-5M24 27l-6 14M24 27l7 13"/><circle cx="15" cy="24" r="1.6"/><circle cx="33" cy="12" r="1.6"/><circle cx="18" cy="41" r="1.6"/><circle cx="31" cy="40" r="1.6"/></svg>
-      <span class="step">STEP 02</span>
-      <h3><span data-en>Capture</span><span data-pt>Capture</span></h3>
-      <p><span data-en>MOKAPT finds the body in every frame, fits a fixed skeleton and cleans the motion: feet planted, no jitter.</span>
-         <span data-pt>O MOKAPT encontra o corpo em cada quadro, ajusta um esqueleto fixo e limpa o movimento: pés firmes, sem tremedeira.</span></p>
-    </li>
-    <li class="card reveal">
-      <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30v8a3 3 0 003 3h26a3 3 0 003-3v-8"/><path d="M24 7v23M15 21l9 9 9-9"/></svg>
-      <span class="step">STEP 03</span>
-      <h3><span data-en>Export</span><span data-pt>Exporte</span></h3>
-      <p><span data-en>Review the fit over the video, touch up what the camera missed, and export to Blender or BVH.</span>
-         <span data-pt>Confira o ajuste sobre o vídeo, retoque o que a câmera não viu e exporte para o Blender ou em BVH.</span></p>
-    </li>
-  </ol>
+  <div class="pipeline reveal" id="pipeline">
+    <div class="pipe-stage">
+      <canvas id="pipe" width="480" height="600" aria-hidden="true"></canvas>
+      <video id="pipeclip" muted loop playsinline preload="none" poster="assets/clips/jab.jpg" data-src="assets/clips/jab.mp4" data-motion="assets/clips/jab.json"></video>
+      <span class="pipe-chip file">jab.bvh</span>
+      <span class="pipe-chip dest"><img src="assets/icon.png" alt="" width="16" height="16">Blender</span>
+    </div>
+    <ol class="pipe-steps">
+      <li><span class="n">01</span><div><b><span data-en>Film</span><span data-pt>Filme</span></b><span data-en>A phone on a shelf.</span><span data-pt>Um celular na prateleira.</span></div><i class="bar"></i></li>
+      <li><span class="n">02</span><div><b><span data-en>Capture</span><span data-pt>Capture</span></b><span data-en>Points, then the skeleton.</span><span data-pt>Pontos, depois o esqueleto.</span></div><i class="bar"></i></li>
+      <li><span class="n">03</span><div><b><span data-en>Export</span><span data-pt>Exporte</span></b><span data-en>Animation, ready to use.</span><span data-pt>Animação pronta para usar.</span></div><i class="bar"></i></li>
+    </ol>
+  </div>
 </section>
 
 <!-- ============ 02 GALLERY ============ -->
@@ -206,12 +219,20 @@
       <p class="kicker"><span class="num">03</span><i><span data-en>The studio</span><span data-pt>O estúdio</span></i></p>
       <h2><span data-en>See every frame.<br>Fix only what matters.</span><span data-pt>Veja cada quadro.<br>Corrija só o que importa.</span></h2>
     </div>
-    <p class="aside"><span data-en>Detected points in cyan, the fitted skeleton in orange, the 3D result beside them and a quality strip on the timeline.</span><span data-pt>Pontos detectados em ciano, o esqueleto ajustado em laranja, o resultado 3D ao lado e uma faixa de qualidade na linha do tempo.</span></p>
+    <p class="aside"><span data-en>A real capture, recorded in the app. Only the processing is sped up.</span><span data-pt>Uma captura real, gravada no app. Só o processamento foi acelerado.</span></p>
   </header>
   <figure class="shot reveal">
     <div class="shot-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>MOKAPT</span></div>
-    <img data-en src="assets/studio-en.png" alt="MOKAPT studio: the video with the detected points on the left, the fitted 3D skeleton in the middle, capture settings on the right" width="1600" height="900" loading="lazy">
-    <img data-pt src="assets/studio-pt.png" alt="Estúdio do MOKAPT: o vídeo com os pontos detectados à esquerda, o esqueleto 3D ajustado no meio e a captura à direita" width="1600" height="900" loading="lazy">
+    <div class="shot-media">
+      <video data-en muted loop playsinline preload="none" poster="assets/studio-en.jpg" data-src="assets/studio-en.mp4" data-chapters="0,4.69,8.85,14.18" aria-label="MOKAPT capturing a video: the library, Capture Motion, the live capture, then the result playing"></video>
+      <video data-pt muted loop playsinline preload="none" poster="assets/studio-pt.jpg" data-src="assets/studio-pt.mp4" data-chapters="0,4.68,8.76,14.13" aria-label="O MOKAPT capturando um vídeo: a biblioteca, Capturar Movimento, a captura ao vivo e o resultado tocando"></video>
+    </div>
+    <div class="chapters" id="chapters">
+      <button type="button"><i></i><b>1</b><span data-en>Pick a video</span><span data-pt>Escolha o vídeo</span></button>
+      <button type="button"><i></i><b>2</b><span data-en>Capture Motion</span><span data-pt>Capturar Movimento</span></button>
+      <button type="button"><i></i><b>3</b><span data-en>Live capture · sped up</span><span data-pt>Captura ao vivo · acelerada</span></button>
+      <button type="button"><i></i><b>4</b><span data-en>Review and play</span><span data-pt>Revise e toque</span></button>
+    </div>
   </figure>
   <ul class="callouts reveal">
     <li><b>Object Mode · Pose Mode</b><span data-en>Blender's own words, in every menu.</span><span data-pt>Os termos do próprio Blender, em todos os menus.</span></li>

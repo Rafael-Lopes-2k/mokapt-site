@@ -106,6 +106,151 @@
     viewer.addEventListener("pointerleave", function () { frame.style.transform = ""; });
   }
 
+  // ---- stats: the test grid lights up like clips passing
+  var cells = document.getElementById("cells");
+  if (cells) for (var ci = 0; ci < 36; ci++) {
+    var cell = document.createElement("i");
+    cell.style.animationDelay = (-Math.random() * 4.8).toFixed(2) + "s";
+    cells.appendChild(cell);
+  }
+
+  // ---- how it works: film -> capture -> export, one looping scene
+  var pipeEl = document.getElementById("pipeline");
+  if (pipeEl) {
+    var pc = document.getElementById("pipe"), px = pc.getContext("2d"), PW = pc.width, PH = pc.height;
+    var pv = document.getElementById("pipeclip"), pm = null, pimg = new Image();
+    pimg.src = pv.getAttribute("poster");
+    fetch(pv.getAttribute("data-motion")).then(function (r) { return r.json(); }).then(function (m) { pm = m; });
+    var steps = pipeEl.querySelectorAll(".pipe-steps li");
+    var DUR = [3.2, 4.2, 4.4], phase = -1, phaseAt = 0, pipeOn = false;
+    // ?demo=1:0.6 holds the scene at a phase and time (for screenshots)
+    var freeze = (location.search.match(/demo=(\d):([\d.]+)/) || null);
+    if (freeze) freeze = [+freeze[1], +freeze[2]];
+    function setPhase(k) {
+      phase = k; phaseAt = performance.now();
+      pipeEl.setAttribute("data-phase", "");
+      void pipeEl.offsetWidth;                       // restart the CSS animations of this phase
+      pipeEl.setAttribute("data-phase", String(k));
+      steps.forEach(function (li, i) { li.classList.toggle("on", i === k); li.style.setProperty("--dur", DUR[k] + "s"); });
+    }
+    steps.forEach(function (li, i) { li.addEventListener("click", function () { setPhase(i); }); });
+    new IntersectionObserver(function (e) {
+      pipeOn = e[0].isIntersecting;
+      if (pipeOn) {
+        if (!pv.src) pv.src = pv.getAttribute("data-src");
+        pv.play().catch(function () {});
+        if (phase < 0) setPhase(0);
+      } else pv.pause();
+    }, { threshold: 0.3 }).observe(pipeEl);
+
+    function floor(alpha) {
+      px.strokeStyle = "rgba(167,139,250," + (0.14 * alpha) + ")"; px.lineWidth = 1;
+      var hz = PH * 0.42, vx = PW / 2;
+      for (var i = -10; i <= 10; i++) { px.beginPath(); px.moveTo(vx + i * PW * 0.02, hz); px.lineTo(vx + i * PW * 0.34, PH); px.stroke(); }
+      for (var k = 1; k <= 10; k++) { var y = hz + (PH - hz) * Math.pow(k / 10, 2.1); px.beginPath(); px.moveTo(0, y); px.lineTo(PW, y); px.stroke(); }
+    }
+    function ease(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+    (function drawPipe(now) {
+      requestAnimationFrame(drawPipe);
+      if (!pipeOn) return;
+      if (freeze) { if (phase !== freeze[0]) setPhase(freeze[0]); }
+      else if (phase >= 0 && (now - phaseAt) / 1000 > DUR[phase] && !reduce) setPhase((phase + 1) % 3);
+      var t = freeze ? freeze[1] : phase < 0 ? 0 : Math.min(1, (now - phaseAt) / 1000 / DUR[phase]);
+      var src = pv.readyState >= 2 ? pv : (pimg.complete && pimg.naturalWidth ? pimg : null);
+      px.fillStyle = "#0d0a18"; px.fillRect(0, 0, PW, PH);
+      var videoAlpha = phase === 2 ? 1 - ease(t * 2.5) : phase === 1 ? 0.75 : 1;
+      if (phase === 2) { var g = px.createLinearGradient(0, 0, 0, PH); g.addColorStop(0, "#0d0a18"); g.addColorStop(1, "#16112a"); px.fillStyle = g; px.fillRect(0, 0, PW, PH); floor(ease(t * 2.5)); }
+      if (src && videoAlpha > 0) { px.globalAlpha = videoAlpha; px.drawImage(src, 0, 0, PW, PH); px.globalAlpha = 1; }
+      if (!pm || pv.readyState < 2) return;
+      var n = pm.frames.length, ft = Math.min(n - 1, shownTime(pv) * pm.fps), i = Math.floor(ft), u = ft - i;
+      var a = pm.frames[i], b = pm.frames[Math.min(n - 1, i + 1)];
+      function P(k) { var p = a[k], q = b[k] || p; return [(p[0] + (q[0] - p[0]) * u) * PW, (p[1] + (q[1] - p[1]) * u) * PH]; }
+      if (phase === 0) {                                   // a camera's viewfinder
+        px.strokeStyle = "rgba(255,255,255,0.85)"; px.lineWidth = 3;
+        [[24, 24, 1, 1], [PW - 24, 24, -1, 1], [24, PH - 24, 1, -1], [PW - 24, PH - 24, -1, -1]].forEach(function (c) {
+          px.beginPath(); px.moveTo(c[0], c[1] + 34 * c[3]); px.lineTo(c[0], c[1]); px.lineTo(c[0] + 34 * c[2], c[1]); px.stroke();
+        });
+        if (Math.floor(now / 600) % 2) { px.fillStyle = "#ef4444"; px.beginPath(); px.arc(46, 52, 7, 0, 7); px.fill(); }
+        px.fillStyle = "#fff"; px.font = "600 15px JetBrains Mono, monospace";
+        px.fillText("REC  00:0" + Math.floor(pv.currentTime) + ":" + String(Math.floor((pv.currentTime % 1) * 24)).padStart(2, "0"), 62, 57);
+        return;
+      }
+      var scan = phase === 1 ? ease(t / 0.45) * (PH + 40) - 20 : PH + 100;
+      if (phase === 1 && t < 0.5) {                        // the detector sweeps the frame
+        var sg = px.createLinearGradient(0, scan - 60, 0, scan);
+        sg.addColorStop(0, "rgba(63,208,224,0)"); sg.addColorStop(1, "rgba(63,208,224,0.25)");
+        px.fillStyle = sg; px.fillRect(0, scan - 60, PW, 60);
+        px.fillStyle = "#3fd0e0"; px.fillRect(0, scan - 1, PW, 2);
+      }
+      var grow = phase === 1 ? ease((t - 0.5) / 0.35) : 1;
+      if (phase === 1) {                                   // detected points pop in behind the sweep
+        var mp = pm.mp && pm.mp[i];
+        if (mp) mp.forEach(function (p) {
+          if (!p || p[1] * PH > scan) return;
+          var age = Math.min(1, (scan - p[1] * PH) / 80);
+          px.fillStyle = "rgba(63,208,224," + (1 - grow * 0.6) + ")";
+          px.beginPath(); px.arc(p[0] * PW, p[1] * PH, 3 + 3 * (1 - age) + 2, 0, 7); px.fill();
+        });
+      }
+      if (grow > 0) {                                      // the skeleton grows out from the hips
+        px.lineCap = "round"; px.strokeStyle = "#ff8a3d"; px.lineWidth = phase === 2 ? 10 : 7;
+        px.shadowColor = "rgba(255,138,61,0.6)"; px.shadowBlur = phase === 2 ? 18 : 10;
+        pm.bones.forEach(function (bn) {
+          if (!a[bn[0]] || !a[bn[1]]) return;
+          var p = P(bn[0]), q = P(bn[1]);
+          px.beginPath(); px.moveTo(p[0], p[1]); px.lineTo(p[0] + (q[0] - p[0]) * grow, p[1] + (q[1] - p[1]) * grow); px.stroke();
+        });
+        px.shadowBlur = 0; px.fillStyle = "#f4efe9";
+        Object.keys(a).forEach(function (k) { var p = P(k); px.beginPath(); px.arc(p[0], p[1], 3.5 * grow + 0.5, 0, 7); px.fill(); });
+      }
+      if (phase === 2) {                                   // keyframes landing on a timeline
+        var y = PH - 26, x0 = 30, x1 = PW - 30, keys = Math.floor(ease(t / 0.8) * 12);
+        px.strokeStyle = "rgba(255,255,255,0.18)"; px.lineWidth = 2; px.beginPath(); px.moveTo(x0, y); px.lineTo(x1, y); px.stroke();
+        px.fillStyle = "#ffb27a";
+        for (var kk = 0; kk <= keys; kk++) {
+          var kx = x0 + (x1 - x0) * kk / 12;
+          px.save(); px.translate(kx, y); px.rotate(Math.PI / 4); px.fillRect(-5, -5, 10, 10); px.restore();
+        }
+      }
+    })(0);
+  }
+
+  // ---- studio recording: play the visible language's video while on screen, chapters follow it
+  var studioShot = document.querySelector(".shot");
+  var chapters = document.getElementById("chapters");
+  if (studioShot && chapters) {
+    var vids = studioShot.querySelectorAll("video"), shotOn = false;
+    function liveVideo() { return Array.prototype.find.call(vids, function (v) { return v.offsetParent !== null; }); }
+    function syncVideos() {
+      vids.forEach(function (v) {
+        var show = v === liveVideo() && shotOn;
+        if (show) { if (!v.src) v.src = v.getAttribute("data-src"); v.play().catch(function () {}); } else v.pause();
+      });
+    }
+    new IntersectionObserver(function (e) { shotOn = e[0].isIntersecting; syncVideos(); }, { threshold: 0.35 }).observe(studioShot);
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.addEventListener("click", function () { setTimeout(syncVideos, 0); }); });
+    var btns = chapters.querySelectorAll("button");
+    btns.forEach(function (b, k) {
+      b.addEventListener("click", function () {
+        var v = liveVideo(); if (!v) return;
+        if (!v.src) v.src = v.getAttribute("data-src");
+        var marks = v.getAttribute("data-chapters").split(",").map(Number);
+        v.currentTime = marks[k] + 0.05; v.play().catch(function () {});
+      });
+    });
+    (function chapterTick() {
+      requestAnimationFrame(chapterTick);
+      var v = liveVideo(); if (!v || !shotOn) return;
+      var marks = v.getAttribute("data-chapters").split(",").map(Number).concat([v.duration || 24]);
+      var t = v.currentTime;
+      btns.forEach(function (b, k) {
+        var p = Math.max(0, Math.min(1, (t - marks[k]) / (marks[k + 1] - marks[k])));
+        b.style.setProperty("--p", p.toFixed(3));
+        b.classList.toggle("on", t >= marks[k] && t < marks[k + 1]);
+      });
+    })();
+  }
+
   // ---- gallery carousel: clips play while visible, skeleton drawn over the video
   var track = document.getElementById("track");
   if (track) {
