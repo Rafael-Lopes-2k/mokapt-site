@@ -461,18 +461,18 @@
 (function () {
   var root = document.getElementById("acc");
   if (!root) return;
-  var OTHER = [{ en: "Cloud service A", pt: "Serviço na nuvem A" }, { en: "Cloud service B", pt: "Serviço na nuvem B" }];
+  var OTHER = [{ en: "Cloud service A", pt: "Serviço na nuvem A" }, { en: "Cloud service B", pt: "Serviço na nuvem B" }, { en: "Cloud service C", pt: "Serviço na nuvem C" }];
   var CLIPS = [
-    { key: "capangab", en: "Henchman", pt: "Capanga", src: "Último Round", cm: [10.5, 12.7, 30.2, 35.9], deg: [9.2, 11.7, 17.8, 21.8] },
-    { key: "jab", en: "Left jab", pt: "Jab de esquerda", src: "ACCAD", cm: [7.5, 8.3, 10.3, 9.3], deg: [11.1, 13.9, 11.6, 16.8] },
-    { key: "tennis", en: "Tennis", pt: "Tênis", src: "Cologne · TH Köln", cm: [11.0, 12.1, 19.1, 13.2], deg: [13.8, 15.9, 15.4, 18.7] },
-    { key: "heroi", en: "Hero, facing", pt: "Herói, de frente", src: "Último Round", cm: [10.6, 15.7, 85.2, 123.1], deg: [9.0, 10.0, 10.8, 12.5] },
-    { key: "grandalhao", en: "Big guy, telephoto", pt: "Grandalhão, teleobjetiva", src: "Último Round", cm: [16.3, 30.6, 81.3, 29.7], deg: [7.8, 15.9, 12.0, 15.7] }
+    { key: "capangab", en: "Henchman", pt: "Capanga", src: "Último Round", cm: [10.5, 12.7, 30.2, 35.9, 49.6], deg: [9.2, 11.7, 17.8, 21.8, 13.7] },
+    { key: "jab", en: "Left jab", pt: "Jab de esquerda", src: "ACCAD", cm: [7.5, 8.3, 10.3, 9.3, 13.4], deg: [11.1, 13.9, 11.6, 16.8, 15.5] },
+    { key: "tennis", en: "Tennis", pt: "Tênis", src: "Cologne · TH Köln", cm: [11.0, 12.1, 19.1, 13.2, 69.7], deg: [13.8, 15.9, 15.4, 18.7, 27.5] },
+    { key: "heroi", en: "Hero, facing", pt: "Herói, de frente", src: "Último Round", cm: [10.6, 15.7, 85.2, 123.1, 198.4], deg: [9.0, 10.0, 10.8, 12.5, 13.0] },
+    { key: "grandalhao", en: "Big guy, telephoto", pt: "Grandalhão, teleobjetiva", src: "Último Round", cm: [16.3, 30.6, 81.3, 29.7, 105.8], deg: [7.8, 15.9, 12.0, 15.7, 8.7] }
   ];
   var mean = function (k, j) { return CLIPS.reduce(function (a, c) { return a + c[k][j]; }, 0) / CLIPS.length; };
-  CLIPS.push({ key: null, en: "Average of 5", pt: "Média dos 5", src: "5 clips", cm: [0, 1, 2, 3].map(function (j) { return mean("cm", j); }),
-               deg: [0, 1, 2, 3].map(function (j) { return mean("deg", j); }) });
-  var TOOLS = [["max", "MOKAPT Max"], ["fast", "MOKAPT Fast"], ["other", 0], ["other", 1]];
+  CLIPS.push({ key: null, en: "Average of 5", pt: "Média dos 5", src: "5 clips", cm: [0, 1, 2, 3, 4].map(function (j) { return mean("cm", j); }),
+               deg: [0, 1, 2, 3, 4].map(function (j) { return mean("deg", j); }) });
+  var TOOLS = [["max", "MOKAPT Max"], ["fast", "MOKAPT Fast"], ["other", 0], ["other", 1], ["other", 2]];
   var video = document.getElementById("accVideo"), tag = document.getElementById("accTag");
   var tabs = document.getElementById("accTabs"), sum = document.getElementById("accSum");
   var lang = function () { return document.documentElement.getAttribute("data-lang") === "pt" ? "pt" : "en"; };
@@ -497,14 +497,14 @@
     var c = CLIPS[current], l = lang();
     tag.textContent = c.src;
     root.querySelectorAll(".bars").forEach(function (box) {
-      var values = c[box.getAttribute("data-metric")], top = box.getAttribute("data-metric") === "cm" ? 125 : 22;
+      var values = c[box.getAttribute("data-metric")], top = box.getAttribute("data-metric") === "cm" ? 130 : 28;
       box.querySelectorAll(".acc-bar").forEach(function (row, k) {
         row.querySelector("b").textContent = typeof TOOLS[k][1] === "number" ? OTHER[TOOLS[k][1]][l] : TOOLS[k][1];
         row.querySelector(".val").textContent = fmt(values[k]);
         row.querySelector(".acc-fill").style.width = shown ? Math.min(100, 100 * values[k] / top) + "%" : "0";
       });
     });
-    var ratio = Math.min(c.cm[2], c.cm[3]) / c.cm[0];
+    var ratio = Math.min(c.cm[2], c.cm[3], c.cm[4]) / c.cm[0];
     sum.innerHTML = l === "pt"
       ? (c.key ? "Neste clipe" : "Em média") + ", o MOKAPT Max erra a posição <em>" + fmt(ratio) + "× menos</em> que o melhor serviço na nuvem."
       : (c.key ? "On this clip" : "On average") + ", MOKAPT Max is <em>" + fmt(ratio) + "× closer</em> in position than the best cloud service.";
