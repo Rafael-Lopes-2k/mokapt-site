@@ -38,6 +38,7 @@
   <nav aria-label="Sections">
     <a href="#how"><span data-en>How it works</span><span data-pt>Como funciona</span></a>
     <a href="#gallery"><span data-en>Gallery</span><span data-pt>Galeria</span></a>
+    <a href="#accuracy"><span data-en>Accuracy</span><span data-pt>Precisão</span></a>
     <a href="#studio"><span data-en>Studio</span><span data-pt>Estúdio</span></a>
     <a href="#features"><span data-en>Features</span><span data-pt>Recursos</span></a>
     <a href="#editions"><span data-en>Editions</span><span data-pt>Edições</span></a>
@@ -123,7 +124,7 @@
     </div>
     <div class="stat">
       <div class="anim a-grid" aria-hidden="true"><div class="cells" id="cells"></div></div>
-      <b data-count="166">166</b><span data-en>clips tested</span><span data-pt>clipes testados</span>
+      <b data-count="185">185</b><span data-en>clips tested</span><span data-pt>clipes testados</span>
     </div>
     <div class="stat">
       <div class="anim a-lang" aria-hidden="true">
@@ -135,7 +136,7 @@
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><ul><li><span data-en>Blender</span><span data-pt>Blender</span></li><li><span data-en>BVH</span><span data-pt>BVH</span></li><li><span data-en>24 fps</span><span data-pt>24 fps</span></li><li><span data-en>One phone</span><span data-pt>Um celular</span></li><li><span data-en>No markers</span><span data-pt>Sem marcadores</span></li><li><span data-en>Modest PCs</span><span data-pt>PC modesto</span></li><li><span data-en>Open source</span><span data-pt>Código aberto</span></li><li><span data-en>Foot contacts</span><span data-pt>Contato dos pés</span></li><li><span data-en>Pose keys</span><span data-pt>Poses-chave</span></li><li><span data-en>Loops</span><span data-pt>Loops</span></li><li><span data-en>Blender</span><span data-pt>Blender</span></li><li><span data-en>BVH</span><span data-pt>BVH</span></li><li><span data-en>24 fps</span><span data-pt>24 fps</span></li><li><span data-en>One phone</span><span data-pt>Um celular</span></li><li><span data-en>No markers</span><span data-pt>Sem marcadores</span></li><li><span data-en>Modest PCs</span><span data-pt>PC modesto</span></li><li><span data-en>Open source</span><span data-pt>Código aberto</span></li><li><span data-en>Foot contacts</span><span data-pt>Contato dos pés</span></li><li><span data-en>Pose keys</span><span data-pt>Poses-chave</span></li><li><span data-en>Loops</span><span data-pt>Loops</span></li></ul></div>
+<div class="marquee" aria-hidden="true"><ul><li><span data-en>Blender</span><span data-pt>Blender</span></li><li><span data-en>BVH</span><span data-pt>BVH</span></li><li><span data-en>glTF</span><span data-pt>glTF</span></li><li><span data-en>Mixamo names</span><span data-pt>Nomes Mixamo</span></li><li><span data-en>24 fps</span><span data-pt>24 fps</span></li><li><span data-en>One phone</span><span data-pt>Um celular</span></li><li><span data-en>No markers</span><span data-pt>Sem marcadores</span></li><li><span data-en>Modest PCs</span><span data-pt>PC modesto</span></li><li><span data-en>Open source</span><span data-pt>Código aberto</span></li><li><span data-en>Foot contacts</span><span data-pt>Contato dos pés</span></li><li><span data-en>Pose keys</span><span data-pt>Poses-chave</span></li><li><span data-en>Loops</span><span data-pt>Loops</span></li><li><span data-en>Blender</span><span data-pt>Blender</span></li><li><span data-en>BVH</span><span data-pt>BVH</span></li><li><span data-en>glTF</span><span data-pt>glTF</span></li><li><span data-en>Mixamo names</span><span data-pt>Nomes Mixamo</span></li><li><span data-en>24 fps</span><span data-pt>24 fps</span></li><li><span data-en>One phone</span><span data-pt>Um celular</span></li><li><span data-en>No markers</span><span data-pt>Sem marcadores</span></li><li><span data-en>Modest PCs</span><span data-pt>PC modesto</span></li><li><span data-en>Open source</span><span data-pt>Código aberto</span></li><li><span data-en>Foot contacts</span><span data-pt>Contato dos pés</span></li><li><span data-en>Pose keys</span><span data-pt>Poses-chave</span></li><li><span data-en>Loops</span><span data-pt>Loops</span></li></ul></div>
 
 <!-- ============ 01 HOW ============ -->
 <section id="how">
@@ -212,11 +213,41 @@
   </div>
 </section>
 
-<!-- ============ 03 STUDIO ============ -->
+<!-- ============ 03 ACCURACY ============ -->
+<section id="accuracy" class="tinted">
+  <header class="head reveal">
+    <div>
+      <p class="kicker"><span class="num">03</span><i><span data-en>Accuracy</span><span data-pt>Precisão</span></i></p>
+      <h2><span data-en>Measured,<br>not claimed.</span><span data-pt>Medido,<br>não prometido.</span></h2>
+    </div>
+    <p class="aside"><span data-en>The same five videos, captured by MOKAPT and by a commercial cloud AI mocap service, scored against the exact motion that made them. Lower is better.</span><span data-pt>Os mesmos cinco vídeos, capturados pelo MOKAPT e por um serviço comercial de mocap por IA na nuvem, comparados com o movimento exato que os gerou. Menor é melhor.</span></p>
+  </header>
+  <div class="acc reveal" id="acc">
+    <div class="acc-stage">
+      <video id="accVideo" muted loop playsinline autoplay preload="metadata" poster="assets/compare/capangab.jpg" src="assets/compare/capangab.mp4"></video>
+      <span class="acc-tag" id="accTag"></span>
+    </div>
+    <div class="acc-panel">
+      <div class="acc-tabs" role="tablist" aria-label="Clips" id="accTabs"></div>
+      <div class="acc-metric">
+        <h3><span data-en>Joint position error</span><span data-pt>Erro de posição das juntas</span> <small>cm</small></h3>
+        <div class="bars" data-metric="cm"></div>
+      </div>
+      <div class="acc-metric">
+        <h3><span data-en>Bone angle error</span><span data-pt>Erro de ângulo dos ossos</span> <small>°</small></h3>
+        <div class="bars" data-metric="deg"></div>
+      </div>
+      <p class="acc-sum" id="accSum"></p>
+    </div>
+  </div>
+  <p class="acc-note reveal"><span data-en>Rendered people (MakeHuman, CC0) moving with known motion (Último Round, ACCAD, Cologne), so every frame has an exact answer. Each tool gets one whole-clip alignment (heading and floor position). The service's angles include about 4.5° lost converting its skeleton to ours. It did not find the person in a sixth clip, which MOKAPT captured. Tested December 2026.</span><span data-pt>Pessoas renderizadas (MakeHuman, CC0) com movimento conhecido (Último Round, ACCAD, Cologne), então cada quadro tem uma resposta exata. Cada ferramenta recebe um único alinhamento no clipe inteiro (direção e posição no chão). Os ângulos do serviço incluem uns 4,5° perdidos ao converter o esqueleto dele para o nosso. Ele não encontrou a pessoa num sexto clipe, que o MOKAPT capturou. Testado em dezembro de 2026.</span></p>
+</section>
+
+<!-- ============ 04 STUDIO ============ -->
 <section id="studio" class="tinted">
   <header class="head reveal">
     <div>
-      <p class="kicker"><span class="num">03</span><i><span data-en>The studio</span><span data-pt>O estúdio</span></i></p>
+      <p class="kicker"><span class="num">04</span><i><span data-en>The studio</span><span data-pt>O estúdio</span></i></p>
       <h2><span data-en>See every frame.<br>Fix only what matters.</span><span data-pt>Veja cada quadro.<br>Corrija só o que importa.</span></h2>
     </div>
     <p class="aside"><span data-en>A real capture, recorded in the app. Only the processing is sped up.</span><span data-pt>Uma captura real, gravada no app. Só o processamento foi acelerado.</span></p>
@@ -245,7 +276,7 @@
 <section id="features">
   <header class="head reveal">
     <div>
-      <p class="kicker"><span class="num">04</span><i><span data-en>Features</span><span data-pt>Recursos</span></i></p>
+      <p class="kicker"><span class="num">05</span><i><span data-en>Features</span><span data-pt>Recursos</span></i></p>
       <h2><span data-en>Made for one camera<br>and a modest PC.</span><span data-pt>Feito para uma câmera<br>e um PC modesto.</span></h2>
     </div>
     <p class="aside"><span data-en>Depth, feet and timing are recovered from the motion itself, with light models that run on the CPU.</span><span data-pt>Profundidade, pés e ritmo são recuperados do próprio movimento, com modelos leves que rodam no processador.</span></p>
@@ -294,13 +325,15 @@
 <section id="export" class="tinted">
   <div class="split">
     <header class="reveal">
-      <p class="kicker"><span class="num">05</span><i><span data-en>Export</span><span data-pt>Exportação</span></i></p>
+      <p class="kicker"><span class="num">06</span><i><span data-en>Export</span><span data-pt>Exportação</span></i></p>
       <h2><span data-en>Straight into<br>your pipeline.</span><span data-pt>Direto para o<br>seu fluxo.</span></h2>
-      <p class="aside"><span data-en>A Blender importer keys your character directly. Humanoid BVH works with game engines and other 3D tools.</span><span data-pt>Um importador para o Blender anima o seu personagem direto. O BVH humanoide funciona com engines de jogos e outros programas 3D.</span></p>
+      <p class="aside"><span data-en>A Blender importer keys your character directly. Humanoid BVH and glTF go to game engines and other 3D tools.</span><span data-pt>Um importador para o Blender anima o seu personagem direto. BVH e glTF humanoides vão para engines de jogos e outros programas 3D.</span></p>
     </header>
     <ul class="exports reveal">
       <li><span class="fmt">.blend</span><div><b>Blender</b><span data-en>Importer that keys your rig, action by action</span><span data-pt>Importador que anima o seu rig, ação por ação</span></div></li>
       <li><span class="fmt">.bvh</span><div><b>BVH humanoid</b><span data-en>Y-up skeleton for game engines and 3D tools</span><span data-pt>Esqueleto Y-up para engines de jogos e programas 3D</span></div></li>
+      <li><span class="fmt">.glb</span><div><b>glTF 2.0</b><span data-en>Skinned mannequin plus the motion, for Godot, Unity and Unreal</span><span data-pt>Manequim com pele mais o movimento, para Godot, Unity e Unreal</span></div></li>
+      <li><span class="fmt">T-pose</span><div><b><span data-en>Mixamo and UE5 names</span><span data-pt>Nomes Mixamo e UE5</span></b><span data-en>One click renames the bones and rests the arms out, ready to retarget</span><span data-pt>Um clique renomeia os ossos e abre os braços em T, pronto para retarget</span></div></li>
       <li><span class="fmt">.json</span><div><b>animation.json</b><span data-en>Plain angles per frame, documented format</span><span data-pt>Ângulos por quadro, em formato documentado</span></div></li>
     </ul>
   </div>
@@ -310,7 +343,7 @@
 <section id="tips">
   <header class="head reveal">
     <div>
-      <p class="kicker"><span class="num">06</span><i><span data-en>Filming tips</span><span data-pt>Dicas de filmagem</span></i></p>
+      <p class="kicker"><span class="num">07</span><i><span data-en>Filming tips</span><span data-pt>Dicas de filmagem</span></i></p>
       <h2><span data-en>A good take<br>in five rules.</span><span data-pt>Uma boa gravação<br>em cinco regras.</span></h2>
     </div>
   </header>
@@ -327,7 +360,7 @@
 <section id="editions" class="tinted">
   <header class="head center reveal">
     <div>
-      <p class="kicker"><span class="num">07</span><i><span data-en>Editions</span><span data-pt>Edições</span></i></p>
+      <p class="kicker"><span class="num">08</span><i><span data-en>Editions</span><span data-pt>Edições</span></i></p>
       <h2><span data-en>Free for everyone.<br>PRO keeps it that way.</span><span data-pt>Grátis para todos.<br>O PRO mantém assim.</span></h2>
     </div>
   </header>
@@ -363,7 +396,7 @@
 <section id="faq">
   <header class="head reveal">
     <div>
-      <p class="kicker"><span class="num">08</span><i>FAQ</i></p>
+      <p class="kicker"><span class="num">09</span><i>FAQ</i></p>
       <h2><span data-en>Questions,<br>answered.</span><span data-pt>Perguntas,<br>respondidas.</span></h2>
     </div>
   </header>

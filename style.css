@@ -562,3 +562,32 @@ html.js .tips.in li { opacity: 1; transform: none; }
   .anim *, .anim i, .anim span { animation: none !important; }
   html.js .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* ---- 03 accuracy: one clip at a time, three tools as bars (lower is better) */
+.acc { display: grid; grid-template-columns: 340px 1fr; gap: 48px; align-items: start; }
+.acc-stage { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--hair); background: #141218; aspect-ratio: 4 / 5; }
+.acc-stage video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.acc-tag { position: absolute; left: 14px; bottom: 14px; font: 600 12px var(--mono); letter-spacing: .04em; color: var(--text);
+  background: rgba(7, 6, 11, .72); border: 1px solid var(--hair-2); padding: 5px 10px; border-radius: 999px; backdrop-filter: blur(6px); }
+.acc-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+.acc-tabs button { font: 600 14px var(--body); color: var(--muted); background: var(--glass); border: 1px solid var(--hair);
+  border-radius: 999px; padding: 8px 16px; cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+.acc-tabs button:hover { color: var(--text); border-color: var(--hair-2); }
+.acc-tabs button[aria-selected="true"] { color: var(--orange-ink); background: var(--warm); border-color: transparent; }
+.acc-metric { margin-bottom: 30px; }
+.acc-metric h3 { font: 600 15px var(--body); color: var(--muted); margin-bottom: 14px; }
+.acc-metric h3 small { color: var(--dim); font: 500 12px var(--mono); margin-left: 4px; }
+.bars { display: grid; gap: 10px; }
+.acc-bar { display: grid; grid-template-columns: 190px 1fr 64px; gap: 14px; align-items: center; }
+.acc-bar b { font: 600 14px var(--body); }
+.acc-bar .acc-track { height: 14px; border-radius: 999px; background: var(--glass-2); overflow: hidden; }
+.acc-bar .acc-fill { height: 100%; width: 0; border-radius: inherit; transition: width .9s cubic-bezier(.2, .8, .2, 1); }
+.acc-bar.max .acc-fill { background: var(--warm); box-shadow: 0 0 18px rgba(255, 138, 61, .35); }
+.acc-bar.fast .acc-fill { background: linear-gradient(100deg, #ffd2ad, #ffb27a); opacity: .75; }
+.acc-bar.other .acc-fill { background: #5b5770; }
+.acc-bar .val { font: 600 14px var(--mono); text-align: right; color: var(--text); }
+.acc-bar.other b, .acc-bar.other .val { color: var(--muted); }
+.acc-sum { color: var(--text); font-size: 17px; margin: 6px 0 0; }
+.acc-sum em { font-style: normal; background: var(--warm); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 700; }
+.acc-note { color: var(--dim); font-size: 13px; max-width: 860px; margin: 40px 0 0; }
+@media (max-width: 960px) { .acc { grid-template-columns: 1fr; } .acc-stage { max-width: 340px; } .acc-bar { grid-template-columns: 130px 1fr 56px; } }

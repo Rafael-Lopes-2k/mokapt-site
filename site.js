@@ -456,3 +456,72 @@
   video.play().catch(function () {});
   requestAnimationFrame(tick);
 })();
+
+// ---- 03 accuracy: the five compared clips (output/bench/rokoko/results.json, rigid alignment)
+(function () {
+  var root = document.getElementById("acc");
+  if (!root) return;
+  var OTHER = { en: "Cloud AI mocap", pt: "Mocap por IA na nuvem" };
+  var CLIPS = [
+    { key: "capangab", en: "Henchman", pt: "Capanga", src: "Último Round", cm: [10.5, 12.7, 30.2], deg: [9.2, 11.7, 17.8] },
+    { key: "jab", en: "Left jab", pt: "Jab de esquerda", src: "ACCAD", cm: [7.5, 8.3, 10.3], deg: [11.1, 13.9, 11.6] },
+    { key: "tennis", en: "Tennis", pt: "Tênis", src: "Cologne · TH Köln", cm: [11.0, 12.1, 19.1], deg: [13.8, 15.9, 15.4] },
+    { key: "heroi", en: "Hero, facing", pt: "Herói, de frente", src: "Último Round", cm: [10.6, 15.7, 85.2], deg: [9.0, 10.0, 10.8] },
+    { key: "grandalhao", en: "Big guy, telephoto", pt: "Grandalhão, teleobjetiva", src: "Último Round", cm: [16.3, 30.6, 81.3], deg: [7.8, 15.9, 12.0] }
+  ];
+  var mean = function (k, j) { return CLIPS.reduce(function (a, c) { return a + c[k][j]; }, 0) / CLIPS.length; };
+  CLIPS.push({ key: null, en: "Average of 5", pt: "Média dos 5", src: "5 clips", cm: [0, 1, 2].map(function (j) { return mean("cm", j); }),
+               deg: [0, 1, 2].map(function (j) { return mean("deg", j); }) });
+  var TOOLS = [["max", "MOKAPT Max"], ["fast", "MOKAPT Fast"], ["other", null]];
+  var video = document.getElementById("accVideo"), tag = document.getElementById("accTag");
+  var tabs = document.getElementById("accTabs"), sum = document.getElementById("accSum");
+  var lang = function () { return document.documentElement.getAttribute("data-lang") === "pt" ? "pt" : "en"; };
+  var fmt = function (x) { var t = x.toFixed(1); return lang() === "pt" ? t.replace(".", ",") : t; };
+  var current = 0, shown = false;
+  CLIPS.forEach(function (c, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("role", "tab");
+    b.innerHTML = '<span data-en>' + c.en + '</span><span data-pt>' + c.pt + '</span>';
+    b.onclick = function () { select(i); };
+    tabs.appendChild(b);
+  });
+  root.querySelectorAll(".bars").forEach(function (box) {
+    TOOLS.forEach(function (t) {
+      var row = document.createElement("div");
+      row.className = "acc-bar " + t[0];
+      row.innerHTML = "<b></b><div class=\"acc-track\"><div class=\"acc-fill\"></div></div><span class=\"val\"></span>";
+      box.appendChild(row);
+    });
+  });
+  function render() {
+    var c = CLIPS[current], l = lang();
+    tag.textContent = c.src;
+    root.querySelectorAll(".bars").forEach(function (box) {
+      var values = c[box.getAttribute("data-metric")], top = box.getAttribute("data-metric") === "cm" ? 90 : 20;
+      box.querySelectorAll(".acc-bar").forEach(function (row, k) {
+        row.querySelector("b").textContent = TOOLS[k][1] || OTHER[l];
+        row.querySelector(".val").textContent = fmt(values[k]);
+        row.querySelector(".acc-fill").style.width = shown ? Math.min(100, 100 * values[k] / top) + "%" : "0";
+      });
+    });
+    var ratio = c.cm[2] / c.cm[0];
+    sum.innerHTML = l === "pt"
+      ? (c.key ? "Neste clipe" : "Em média") + ", o MOKAPT Max erra a posição <em>" + fmt(ratio) + "× menos</em>."
+      : (c.key ? "On this clip" : "On average") + ", MOKAPT Max is <em>" + fmt(ratio) + "× closer</em> in position.";
+  }
+  function select(i) {
+    current = i;
+    tabs.querySelectorAll("button").forEach(function (b, k) { b.setAttribute("aria-selected", k === i ? "true" : "false"); });
+    var c = CLIPS[i];
+    if (!c.key) { render(); return; }
+    video.poster = "assets/compare/" + c.key + ".jpg";
+    video.src = "assets/compare/" + c.key + ".mp4";
+    video.play().catch(function () {});
+    render();
+  }
+  new IntersectionObserver(function (entries, obs) {
+    if (entries.some(function (e) { return e.isIntersecting; })) { shown = true; render(); obs.disconnect(); }
+  }, { threshold: 0.3 }).observe(root);
+  document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.addEventListener("click", function () { setTimeout(render, 0); }); });
+  select(0);
+})();
