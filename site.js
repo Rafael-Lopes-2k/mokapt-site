@@ -463,11 +463,11 @@
   if (!root) return;
   var OTHER = [{ en: "Cloud service A", pt: "Serviço na nuvem A" }, { en: "Cloud service B", pt: "Serviço na nuvem B" }, { en: "Cloud service C", pt: "Serviço na nuvem C" }, { en: "Cloud service D", pt: "Serviço na nuvem D" }];
   var CLIPS = [
-    { key: "capangab", en: "Henchman", pt: "Capanga", src: "Último Round", cm: [10.5, 12.7, 30.2, 35.9, 49.6, 47.4], deg: [9.2, 12.0, 12.8, 13.6, 13.7, 15.7] },
-    { key: "jab", en: "Left jab", pt: "Jab de esquerda", src: "ACCAD", cm: [7.5, 8.3, 10.3, 9.3, 13.4, 13.0], deg: [11.0, 13.8, 11.4, 16.8, 15.5, 16.6] },
-    { key: "tennis", en: "Tennis", pt: "Tênis", src: "Cologne · TH Köln", cm: [11.0, 12.1, 19.1, 13.2, 69.7, 18.5], deg: [13.8, 15.9, 15.6, 19.0, 26.9, 16.3] },
-    { key: "heroi", en: "Hero, facing", pt: "Herói, de frente", src: "Último Round", cm: [10.6, 15.7, 85.2, 123.1, 198.4, 127.1], deg: [9.8, 10.5, 10.7, 12.0, 12.9, 11.6] },
-    { key: "grandalhao", en: "Big guy, telephoto", pt: "Grandalhão, teleobjetiva", src: "Último Round", cm: [16.3, 30.6, 81.3, 29.7, 105.8, null], deg: [7.0, 9.0, 11.6, 9.9, 8.7, null] }
+    { key: "capangab", en: "Henchman", pt: "Capanga", src: "Último Round", cm: [10.5, 12.1, 30.2, 35.9, 49.6, 47.4], deg: [9.2, 11.6, 12.8, 13.6, 13.7, 15.7] },
+    { key: "jab", en: "Left jab", pt: "Jab de esquerda", src: "ACCAD", cm: [7.5, 7.8, 10.3, 9.3, 13.4, 13.0], deg: [11.0, 12.6, 11.4, 16.8, 15.5, 16.6] },
+    { key: "tennis", en: "Tennis", pt: "Tênis", src: "Cologne · TH Köln", cm: [11.0, 11.8, 19.1, 13.2, 69.7, 18.5], deg: [13.8, 15.7, 15.6, 19.0, 26.9, 16.3] },
+    { key: "heroi", en: "Hero, facing", pt: "Herói, de frente", src: "Último Round", cm: [10.6, 15.3, 85.2, 123.1, 198.4, 127.1], deg: [9.8, 9.9, 10.7, 12.0, 12.9, 11.6] },
+    { key: "grandalhao", en: "Big guy, telephoto", pt: "Grandalhão, teleobjetiva", src: "Último Round", cm: [16.3, 30.4, 81.3, 29.7, 105.8, null], deg: [7.0, 8.5, 11.6, 9.9, 8.7, null] }
   ];
   var mean = function (k, j) {
     var got = CLIPS.filter(function (c) { return c[k][j] !== null; });
